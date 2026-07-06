@@ -1,0 +1,7 @@
+David works on Project Alpha.
+
+Emma works on Project Beta.
+
+Project Alpha studies Deep Learning for Cancer Detection.
+
+Project Beta studies Reinforcement Learning for Robotics.

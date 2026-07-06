@@ -1,0 +1,5 @@
+Dr. Smith supervises Alice.
+
+Dr. Johnson supervises Bob.
+
+Dr. Williams supervises Carol.

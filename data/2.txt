@@ -1,0 +1,5 @@
+Alice collaborates with David.
+
+Bob collaborates with Alice.
+
+Carol collaborates with Emma.

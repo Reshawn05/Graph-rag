@@ -1,0 +1,19 @@
+body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, monospace;
+    background: #f8fafc;
+    color: #0f172a;
+    padding: 20px;
+}
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-family: monospace;
+    font-size: 0.95rem;
+}
+h1 {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+}
+code {
+    font-family: monospace;
+}

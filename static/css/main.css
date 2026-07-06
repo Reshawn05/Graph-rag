@@ -1,0 +1,1370 @@
+/* ==========================================
+   Application Container & Background
+   ========================================== */
+
+/* Main page layout wrapper mesh gradient background */
+.stApp {
+    background: radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.08) 0px, transparent 50%),
+        #ffffff !important;
+}
+
+
+/* ==========================================
+   Main Branding Headers
+   ========================================== */
+
+/* Main Page title logo branding header */
+.main-header {
+    font-size: 80px !important;
+    font-weight: 700 !important;
+    background: linear-gradient(to right, #002791, #3bc4f6) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    margin-bottom: 0.2rem !important;
+    letter-spacing: -0.5px !important;
+}
+    
+/* Main Page subtitle header description text */
+.subtitle {
+    color: #4b5563 !important;
+    font-size: 1rem !important;
+    font-weight: 500 !important;
+    margin-bottom: 2rem !important;
+    text-align: center !important;
+}
+
+
+/* ==========================================
+   Top Header Action Button Overrides
+   ========================================== */
+
+/* Hide default streamlit action button deploy tags */
+[data-testid="stDeployButton"] {
+    display: none !important;
+}
+
+.stDeployButton {
+    display: none !important;
+}
+
+/* Hide the white top header bar background */
+header[data-testid="stHeader"] {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* Custom rounded action buttons overrides at the top-right */
+header[data-testid="stHeader"] button {
+    background-color: white !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 50% !important;
+    width: 40px !important;
+    height: 40px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02) !important;
+}
+
+/* Hide streamlit default header actions */
+button[kind="header"] {
+    display: none;
+}
+
+
+/* ==========================================
+   Sidebar Navigation Panel
+   ========================================== */
+
+/* Sidebar container vertical gradient blue background styling */
+section[data-testid="stSidebar"] {
+    background-color: #3b82f6 !important;
+    background-image: linear-gradient(180deg, #639fff 0%, #1e3a8a 100%) !important;
+}
+
+/* Sidebar vertical block components spacing override */
+section[data-testid="stSidebar"] div.stVerticalBlock {
+    gap: 10px !important;
+}
+
+/* Logo and titles horizontal wrapper layout */
+.sidebar-header {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin-bottom: 24px !important;
+    margin-top: -10px !important;
+}
+
+/* Logo rounded box icon container background */
+.sidebar-logo-icon {
+    font-size: 1.6rem !important;
+    background: rgba(255, 255, 255) !important;
+    width: 44px !important;
+    height: 44px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Sidebar main title branding text */
+.sidebar-logo-title {
+    color: white !important;
+    font-weight: 700 !important;
+    font-size: 1.25rem !important;
+    line-height: 1.1 !important;
+    letter-spacing: -0.5px !important;
+}
+
+/* Sidebar subtitle branding text details */
+.sidebar-logo-sub {
+    color: rgba(255, 255, 255, 0.7) !important;
+    font-size: 0.8rem !important;
+    font-weight: 500 !important;
+}
+
+/* Sidebar category uppercase section subtitles */
+.sidebar-section-title {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    color: white !important;
+    letter-spacing: 0.8px !important;
+    margin-top: 20px !important;
+    margin-bottom: 12px !important;
+}
+
+
+/* ==========================================
+   Sidebar Inputs (Dropdowns & Text Inputs)
+   ========================================== */
+
+/* Dropdown select boxes background layout */
+section[data-testid="stSidebar"] .stSelectbox>div>div {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    border-radius: 10px !important;
+    color: rgb(0, 0, 0) !important;
+    border: none !important;
+}
+
+/* Styles all input labels inside the sidebar */
+section[data-testid="stSidebar"] label[data-testid="stWidgetLabel"] p {
+    color: rgb(255, 255, 255) !important;
+    /* Change color */
+    font-weight: 500 !important;
+    /* Change weight */
+}
+
+
+/* Text fields input boxes background styling */
+section[data-testid="stSidebar"] .stTextInput input {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    border-radius: 10px !important;
+    color: black !important;
+    border: none !important;
+}
+
+/* Custom border color on focus */
+section[data-testid="stSidebar"] .stTextInput div[data-baseweb="input"]:focus-within {
+    border-color: #ffffff !important; /* Change this to your preferred color (e.g., blue) */
+    box-shadow: none !important;
+}
+
+
+/* Slider Controls numerical slider labels */
+section[data-testid="stSidebar"] .stSlider>div {
+    color: white !important;
+}
+
+
+/* ==========================================
+   RAG Settings Expander
+   ========================================== */
+
+/* Settings expandable cards panel wrapper details */
+section[data-testid="stSidebar"] [data-testid="stExpander"] {
+    background-color: rgb(255, 255, 255) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02) !important;
+}
+
+/* Ensure all text, labels, and slider values inside the white expander are dark */
+section[data-testid="stSidebar"] [data-testid="stExpander"] label[data-testid="stWidgetLabel"] p,
+section[data-testid="stSidebar"] [data-testid="stExpander"] .stSlider>div,
+section[data-testid="stSidebar"] [data-testid="stExpander"] p,
+section[data-testid="stSidebar"] [data-testid="stExpander"] span {
+    color: #000000 !important;
+}
+
+
+/* Expander head click container summary element label */
+section[data-testid="stSidebar"] [data-testid="stExpander"] summary {
+    color: #1e293b !important;
+    font-weight: 600 !important;
+}
+
+/* Custom gear decoration SVG icon prefix on summaries click bar */
+section[data-testid="stSidebar"] [data-testid="stExpander"] summary::before {
+    content: "" !important;
+    display: inline-block !important;
+    width: 14px !important;
+    height: 14px !important;
+    margin-right: 8px !important;
+    vertical-align: middle !important;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%2364748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>') !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: contain !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stExpander"] svg {
+    color: #94a3b8 !important;
+}
+
+
+/* ==========================================
+   File Uploader Card
+   ========================================== */
+
+/* White Card layout box containing the file uploader dropzone */
+section[data-testid="stSidebar"] .stFileUploader {
+    background-color: #ffffff !important;
+    border-radius: 20px !important;
+    padding: 10px !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+    margin-top: 5px !important;
+    margin-bottom: 10px !important;
+    border: none !important;
+}
+
+/* File Uploader drag-and-drop zone card area */
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] {
+    padding: 12px 8px !important;
+    min-height: 80px !important;
+    border-radius: 10px !important;
+    border: 1.5px dashed #cbd5e1 !important;
+    background-color: #f8fafc !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    cursor: pointer !important;
+    transition: border-color 0.2s ease !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"]:hover {
+    border-color: #3b82f6 !important;
+}
+
+/* Custom Cloud Upload SVG decoration prefix icon in Dropzone Card */
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"]::before {
+    content: "" !important;
+    display: block !important;
+    width: 24px !important;
+    height: 24px !important;
+    margin-bottom: 4px !important;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%233b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l-4-4-4 4M12 12v9"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>') !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: contain !important;
+}
+
+/* Center layout alignments of instructions labels container */
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzoneInstructions"] {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+}
+
+/* Custom drag instructions label texts content */
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzoneInstructions"]::before {
+    content: "Drag files here or click to upload" !important;
+    display: block !important;
+    text-align: center !important;
+    font-size: 0.78rem !important;
+    color: #4b5563 !important;
+    font-weight: 600 !important;
+    width: 100% !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzoneInstructions"]::after {
+    display: block !important;
+    text-align: center !important;
+    font-size: 0.75rem !important;
+    color: #94a3b8 !important;
+    font-weight: 500 !important;
+    margin-top: 4px !important;
+    width: 100% !important;
+}
+
+/* Hide native standard text headers and default widgets parts - Separated Selectors */
+section[data-testid="stSidebar"] .stFileUploader::before {
+    display: none !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzoneInstructions"]>div {
+    display: none !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] small {
+    display: none !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] svg {
+    display: none !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] button {
+    display: none !important;
+}
+
+
+/* ==========================================
+   Uploaded Files List Card
+   ========================================== */
+
+/* Uploaded file information row block card container */
+section[data-testid="stSidebar"] [data-testid="stFileUploaderFile"] {
+    background-color: #ffffff !important;
+    border-radius: 8px !important;
+    padding: 3px 4px !important;
+    margin-top: 8px !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+section[data-testid="stSidebar"] .stFileUploaderFile {
+    background-color: #ffffff !important;
+    border-radius: 8px !important;
+    padding: 3px 4px !important;
+    margin-top: 8px !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stFileUploaderFile"] span {
+    color: #1e293b !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stFileUploaderFile"] div {
+    color: #1e293b !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stFileUploaderFile"] [data-testid="stFileUploaderFileName"] {
+    color: #1e293b !important;
+    font-weight: 600 !important;
+    font-size: 0.78rem !important;
+}
+
+section[data-testid="stSidebar"] .stFileUploaderFileName {
+    color: #1e293b !important;
+    font-weight: 600 !important;
+    font-size: 0.78rem !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stFileUploaderFile"] small {
+    color: #64748b !important;
+    font-size: 0.7rem !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stFileUploaderFile"] [data-testid="stUploadedFileSize"] {
+    color: #64748b !important;
+    font-size: 0.7rem !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stFileUploaderFile"] .st-emotion-cache-1uixxxvy {
+    color: #64748b !important;
+    font-size: 0.7rem !important;
+}
+
+/* File list item remove / delete action button icon details */
+section[data-testid="stSidebar"] [data-testid="stFileUploaderFile"] button {
+    color: #64748b !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDeleteBtn"] button {
+    color: #64748b !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stFileUploaderFile"] button:hover {
+    color: #000000 !important;
+    background: transparent !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDeleteBtn"] button:hover {
+    color: #000000 !important;
+    background: transparent !important;
+}
+
+
+/* ==========================================
+   Active Source Documents Cards
+   ========================================== */
+
+/* Active source documents list container wrapper */
+.active-docs-list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+    width: 100% !important;
+}
+
+/* Hide preceding empty streamlit placeholder block for active documents */
+div[data-testid="element-container"]:has(.active-doc-card) {
+    display: none !important;
+}
+
+/* Active document button selection card container */
+div[data-testid="element-container"]:has(.active-doc-card)+div[data-testid="element-container"] button {
+    background-color: white !important;
+    color: #000000 !important;
+    border-radius: 6px !important;
+    padding: 0px 24px 0px 24px !important;
+    text-align: left !important;
+    font-weight: 100 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    position: relative !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02) !important;
+    transition: all 0.25s ease !important;
+    height: fit-content !important;
+    min-height: 22px !important;
+    font-size: 10px !important;
+}
+
+div[data-testid="element-container"]:has(.active-doc-card)+div[data-testid="element-container"] button p {
+    font-size: 12px !important;
+}
+
+div[data-testid="element-container"]:has(.active-doc-card)+div[data-testid="element-container"] button:hover {
+    background-color: #f8fafc !important;
+    color: #2563eb !important;
+}
+
+/* Left Icon (File/Doc Sheet Icon) inside the active doc select card */
+div[data-testid="element-container"]:has(.active-doc-card)+div[data-testid="element-container"] button::before {
+    content: "" !important;
+    position: absolute !important;
+    left: 8px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 12px !important;
+    height: 12px !important;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%232563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>') !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: contain !important;
+}
+
+/* Right Icon (Option triple dots) inside active doc select card */
+div[data-testid="element-container"]:has(.active-doc-card)+div[data-testid="element-container"] button::after {
+    content: "" !important;
+    position: absolute !important;
+    right: 8px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 12px !important;
+    height: 12px !important;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%2364748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>') !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: contain !important;
+}
+
+
+/* ==========================================
+   Primary Action INGEST Button
+   ========================================== */
+
+/* Primary process button inside Sidebar (the INGEST button) */
+section[data-testid="stSidebar"] button[kind="primary"] {
+    background-color: white !important;
+    color: black !important;
+    border-radius: 9999px !important;
+    font-weight: 600 !important;
+    border: none !important;
+    text-transform: uppercase !important;
+    font-size: 0.9rem !important;
+    letter-spacing: 0.5px !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2) !important;
+    transition: all 0.2s ease !important;
+    width: auto !important;
+    height: 30px !important;
+    min-height: 30px !important;
+    padding: 0px 16px !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+section[data-testid="stSidebar"] button[kind="primary"] p {
+    font-size: 0.8rem !important;
+    font-weight: 600 !important;
+    margin: 0 !important;
+}
+
+section[data-testid="stSidebar"] button[kind="primary"]:hover {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35) !important;
+    color: rgb(255, 255, 255) !important;
+    background-color: #0095ff !important;
+}
+
+
+/* ==========================================
+   Sidebar Notification Alert Box
+   ========================================== */
+
+/* Sidebar system warning alert container card widget */
+section[data-testid="stSidebar"] [data-testid="stAlert"] {
+    background-color: #ffffff !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(0, 0, 0, 0.05) !important;
+    padding: 8px 12px !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05) !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stAlert"]>div {
+    background-color: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stAlert"] [role="alert"] {
+    background-color: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stAlert"] p {
+    color: #1e293b !important;
+    font-weight: 500 !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stAlert"] div {
+    color: #1e293b !important;
+    font-weight: 500 !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stAlert"] span {
+    color: #1e293b !important;
+    font-weight: 500 !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stAlert"] svg {
+    fill: #3b82f6 !important;
+    color: #3b82f6 !important;
+}
+
+
+/* ==========================================
+   Page Toggle Navigation Controls
+   ========================================== */
+
+/* Outer Title Label of Page Navigation toggle switch */
+div[data-testid="stRadio"]:has(div[role="radiogroup"][aria-label="Page Navigation"])>label {
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    color: #1e293b !important;
+    margin-bottom: 8px !important;
+}
+
+/* Centered Main Tab Navigation toggle controls wrap */
+div[data-testid="stRadio"]:has(div[role="radiogroup"][aria-label="Page Navigation"]) {
+    display: flex !important;
+    justify-content: center !important;
+    margin-bottom: 1.5rem !important;
+    width: 100% !important;
+}
+
+/* Page Navigation pill toggles capsule horizontal list */
+div[role="radiogroup"][aria-label="Page Navigation"] {
+    margin: 0 auto !important;
+    display: flex !important;
+    flex-direction: row !important;
+    background-color: #f1f5f9 !important;
+    border-radius: 9999px !important;
+    padding: 4px !important;
+    border: 1px solid #e2e8f0 !important;
+    width: fit-content !important;
+    gap: 4px !important;
+}
+
+/* Individual tab button Option Pill */
+div[role="radiogroup"][aria-label="Page Navigation"] label {
+    background-color: transparent !important;
+    border-radius: 9999px !important;
+    padding: 8px 24px !important;
+    margin: 0 !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Hide defaults checkboxes indicators inside Tab buttons */
+div[role="radiogroup"][aria-label="Page Navigation"] label>div:first-child {
+    display: none !important;
+}
+
+/* Unchecked tab text label style */
+div[role="radiogroup"][aria-label="Page Navigation"] label div[data-testid="stMarkdownContainer"] p {
+    color: #64748b !important;
+    font-weight: 500 !important;
+    font-size: 0.95rem !important;
+    margin: 0 !important;
+    transition: color 0.25s ease !important;
+}
+
+/* Hover style on Unchecked Navigation Tabs */
+div[role="radiogroup"][aria-label="Page Navigation"] label:not(:has(input:checked)):hover {
+    background-color: #e2e8f0 !important;
+}
+
+/* Checked Active Tab Pill Background styling */
+div[role="radiogroup"][aria-label="Page Navigation"] label:has(input:checked) {
+    background-color: #2563eb !important;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3) !important;
+}
+
+/* Checked Active Tab Pill text font styling */
+div[role="radiogroup"][aria-label="Page Navigation"] label:has(input:checked) div[data-testid="stMarkdownContainer"] p {
+    color: white !important;
+    font-weight: 600 !important;
+}
+
+
+/* ==========================================
+   Query Model Toggle Controls
+   ========================================== */
+
+/* Outer Title Label of Query Mode toggle switch */
+div[data-testid="stRadio"]:has(div[role="radiogroup"][aria-label="Query Mode"])>label {
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    color: #1e293b !important;
+    margin-bottom: 8px !important;
+}
+
+/* Query Mode toggles segmented horizontal list */
+div[role="radiogroup"][aria-label="Query Mode"] {
+    display: flex !important;
+    flex-direction: row !important;
+    background-color: #f1f5f9 !important;
+    border-radius: 9999px !important;
+    padding: 4px !important;
+    border: 1px solid #e2e8f0 !important;
+    width: fit-content !important;
+    gap: 4px !important;
+}
+
+/* Individual Mode Toggle Option Button Pill */
+div[role="radiogroup"][aria-label="Query Mode"] label {
+    background-color: transparent !important;
+    border-radius: 9999px !important;
+    padding: 6px 18px !important;
+    margin: 0 !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Hide checkboxes inside Segmented Toggles option buttons */
+div[role="radiogroup"][aria-label="Query Mode"] label>div:first-child {
+    display: none !important;
+}
+
+/* Unchecked option label text color */
+div[role="radiogroup"][aria-label="Query Mode"] label div[data-testid="stMarkdownContainer"] p {
+    color: #64748b !important;
+    font-weight: 500 !important;
+    font-size: 0.9rem !important;
+    margin: 0 !important;
+    transition: color 0.25s ease !important;
+}
+
+/* Hover style on Unchecked Query Mode toggles option */
+div[role="radiogroup"][aria-label="Query Mode"] label:not(:has(input:checked)):hover {
+    background-color: #e2e8f0 !important;
+}
+
+/* Checked Active Mode Toggle Pill background */
+div[role="radiogroup"][aria-label="Query Mode"] label:has(input:checked) {
+    background-color: #2563eb !important;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3) !important;
+}
+
+/* Checked Active Mode Toggle Pill text weight color style details */
+div[role="radiogroup"][aria-label="Query Mode"] label:has(input:checked) div[data-testid="stMarkdownContainer"] p {
+    color: white !important;
+    font-weight: 600 !important;
+}
+
+
+/* ==========================================
+   Chat Message Bubbles & Badges
+   ========================================== */
+
+/* Chat message response details text bubble */
+.chunk-box {
+    background: #f0fdf4;
+    border-left: 3px solid #11998e;
+    padding: 0.75rem 1rem;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.85rem;
+    color: #444;
+    margin-bottom: 0.5rem;
+}
+
+/* Chat community summary detail text bubble card */
+.summary-box {
+    background: #f0f4ff;
+    border-left: 3px solid #6366f1;
+    padding: 0.75rem 1rem;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.85rem;
+    color: #000000;
+    margin-bottom: 0.5rem;
+}
+
+/* Entity metadata reference tags */
+.entity-tag {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    border-radius: 8px;
+    padding: 2px 8px;
+    font-size: 0.72rem;
+    margin: 2px;
+    font-weight: 600;
+}
+
+/* Metadata pill badges - Separated selectors to avoid clashing styles */
+.timestamp-badge {
+    border-radius: 12px;
+    padding: 2px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: #11998e22;
+    color: #11998e;
+}
+
+.source-badge {
+    border-radius: 12px;
+    padding: 2px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: #6366f122;
+    color: #6366f1;
+}
+
+.page-badge {
+    border-radius: 12px;
+    padding: 2px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: #f5922122;
+    color: #f59221;
+}
+
+/* RAG Settings mode tag labels - Separated selectors */
+.mode-local {
+    border-radius: 8px;
+    padding: 2px 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: #11998e22;
+    color: #11998e;
+}
+
+.mode-global {
+    border-radius: 8px;
+    padding: 2px 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: #6366f122;
+    color: #6366f1;
+}
+
+.mode-hybrid {
+    border-radius: 8px;
+    padding: 2px 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: #f5922122;
+    color: #f59221;
+}
+
+
+/* ==========================================
+   Graph Statistics Cards Grid
+   ========================================== */
+
+/* Overview stat metrics box card container */
+.stat-box {
+    background: white !important;
+    border-radius: 12px !important;
+    padding: 8px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    margin-bottom: 15px !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02) !important;
+    text-align: left !important;
+    width: 100% !important;
+    height: fit-content !important;
+}
+
+/* Stat inner horizontal layouts alignment row elements */
+.stat-header-row {
+    display: flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    margin-bottom: -6px !important;
+}
+
+.stat-icon {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.stat-number {
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+    color: #1e3a8a !important;
+}
+
+.stat-label {
+    font-size: 0.76rem !important;
+    color: #000000 !important;
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   Clear Chat Button
+   ========================================== */
+
+/* Clear Chat action pill button container styling rules - Separated selectors */
+.btn-clear-chat button,
+div[data-testid="element-container"]:has(.btn-clear-chat)+div[data-testid="element-container"] button {
+    background-color: white !important;
+    color: #000000 !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 9999px !important;
+    font-weight: 600 !important;
+    padding: 8px 12px !important;
+    font-size: 0.8rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02) !important;
+    transition: all 0.2s ease !important;
+}
+
+.btn-clear-chat button p,
+div[data-testid="element-container"]:has(.btn-clear-chat)+div[data-testid="element-container"] button p {
+    color: #000000 !important;
+    font-weight: 600 !important;
+    margin: 0 !important;
+}
+
+.btn-clear-chat button:hover,
+div[data-testid="element-container"]:has(.btn-clear-chat)+div[data-testid="element-container"] button:hover {
+    background-color: #0095ff !important;
+    color: #fdfdfd !important;
+}
+
+.btn-clear-chat button:hover p,
+div[data-testid="element-container"]:has(.btn-clear-chat)+div[data-testid="element-container"] button:hover p {
+    color: #ffffff !important;
+}
+
+
+/* ==========================================
+   Reset Everything Button
+   ========================================== */
+
+/* Reset Warning action pill button styling overrides - Separated selectors */
+.btn-reset button,
+div[data-testid="element-container"]:has(.btn-reset)+div[data-testid="element-container"] button {
+    background-color: #fff5f5 !important;
+    color: #000000 !important;
+    border: 1px solid #fed7d7 !important;
+    border-radius: 9999px !important;
+    font-weight: 600 !important;
+    padding: 8px 12px !important;
+    font-size: 0.8rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    transition: all 0.2s ease !important;
+}
+
+.btn-reset button p,
+div[data-testid="element-container"]:has(.btn-reset)+div[data-testid="element-container"] button p {
+    color: #000000 !important;
+    font-weight: 600 !important;
+    margin: 0 !important;
+}
+
+.btn-reset button:hover,
+div[data-testid="element-container"]:has(.btn-reset)+div[data-testid="element-container"] button:hover {
+    background-color: #0095ff !important;
+    color: #ffffff !important;
+}
+
+.btn-reset button:hover p,
+div[data-testid="element-container"]:has(.btn-reset)+div[data-testid="element-container"] button:hover p {
+    color: #ffffff !important;
+}
+
+
+/* ==========================================
+   Sidebar Collapse Controls
+   ========================================== */
+
+/* Native arrow expand/collapse sidebar action button toggle indicators override - Separated selectors */
+[data-testid="stSidebarCollapseButton"] button {
+    background-color: white !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 50% !important;
+    width: 32px !important;
+    height: 32px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition: background-color 0.2s ease, opacity 0.2s ease !important;
+}
+
+[data-testid="collapsedControl"] button {
+    background-color: white !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 50% !important;
+    width: 32px !important;
+    height: 32px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition: background-color 0.2s ease, opacity 0.2s ease !important;
+}
+
+[data-testid="stSidebarCollapseButton"] button:hover {
+    background-color: #f1f5f9 !important;
+}
+
+[data-testid="collapsedControl"] button:hover {
+    background-color: #f1f5f9 !important;
+}
+
+/* Sidebar toggle visibility icon SVG adjustment inside text fields input boxes */
+section[data-testid="stSidebar"] .stTextInput button svg {
+    fill: #1e293b !important;
+    color: #1e293b !important;
+}
+
+
+/* ==========================================
+   Chat Input Field & Textarea
+   ========================================== */
+
+/* Bottom fixed Chat Input wrapper container card layout */
+div[data-testid="stChatInput"] {
+    bottom: 35px !important;
+    background-color: transparent !important;
+}
+
+/* Custom search icon before stChatInput textarea input boxes wrapper layout decoration */
+div[data-testid="stChatInput"]::before {
+    content: "" !important;
+    position: absolute !important;
+    left: 20px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 16px !important;
+    height: 16px !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: contain !important;
+    z-index: 99 !important;
+    pointer-events: none !important;
+    opacity: 0.6 !important;
+}
+
+/* Textarea input textbox alignment layout padding and text colors */
+div[data-testid="stChatInput"] textarea {
+    background-color: transparent !important;
+    border: none !important;
+    color: #1e293b !important;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+}
+
+/* Send message round toggle action button next to text input box */
+div[data-testid="stChatInput"] button {
+    background-color: #2563eb !important;
+    color: white !important;
+    border-radius: 50% !important;
+    width: 36px !important;
+    height: 36px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+    top: 0% !important;
+    left: -15% !important;
+    transform: translateY(-20%) !important;
+}
+
+div[data-testid="stChatInput"] button svg {
+    color: white !important;
+    fill: white !important;
+}
+
+/* Message list container padding offset to fit bottom chat input floating frame box */
+div[data-testid="stAppViewContainer"] .main .block-container {
+    padding-bottom: 180px !important;
+}
+
+
+/* ==========================================
+   Disclaimers & Floating Notes
+   ========================================== */
+
+/* Warning disclaimer note centered directly below stChatInput textarea input field */
+div[data-testid="stChatInput"]::after {
+    content: "AI responses may contain inaccuracies. Please verify important information." !important;
+    display: block !important;
+    text-align: center !important;
+    font-size: 0.72rem !important;
+    color: #94a3b8 !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    margin-top: 10px !important;
+    pointer-events: none !important;
+}
+
+/* Warning disclaimer fixed footer note floating tag */
+.chat-footer-note {
+    text-align: center !important;
+    font-size: 0.75rem !important;
+    color: #94a3b8 !important;
+    width: 100% !important;
+    position: fixed !important;
+    bottom: 12px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    z-index: 999999 !important;
+    pointer-events: none !important;
+}
+
+
+/* ==========================================
+   Dynamic Loader Pulse Animation
+   ========================================== */
+
+/* Keyframe animation rules for loading summaries pulse effect indicator */
+@keyframes pulse {
+    0% {
+        transform: scale(0.9);
+        opacity: 0.6;
+    }
+
+    50% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0.9);
+        opacity: 0.6;
+    }
+}
+
+
+/* ==========================================
+   Empty State Card Layout styling
+   ========================================== */
+
+.empty-state-container {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    margin: 60px auto 40px auto !important;
+    padding: 15px 15px !important;
+    max-width: 600px !important;
+    background: rgba(255, 255, 255, 0.7) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(226, 232, 240, 0.8) !important;
+    border-radius: 24px !important;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.01) !important;
+    transition: all 0.3s ease !important;
+}
+
+.empty-state-icon {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 50px !important;
+    height: 50px !important;
+    border-radius: 18px !important;
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%) !important;
+    border: 1px solid rgba(37, 99, 235, 0.15) !important;
+    margin-bottom: 5px !important;
+    box-shadow: 0 8px 16px -4px rgba(37, 99, 235, 0.08) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.empty-state-icon:hover {
+    transform: translateY(-4px) scale(1.05) !important;
+    box-shadow: 0 12px 20px -4px rgba(37, 99, 235, 0.16) !important;
+    border-color: rgba(37, 99, 235, 0.3) !important;
+}
+
+.empty-state-icon svg {
+    stroke: #2563eb !important;
+}
+
+.empty-state-heading {
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    margin: 0 0 10px 0 !important;
+    letter-spacing: -0.02em !important;
+    line-height: 1.3 !important;
+}
+
+.empty-state-subtext {
+    font-size: 0.92rem !important;
+    color: #475569 !important;
+    margin: 0 !important;
+    max-width: 480px !important;
+    line-height: 1 !important;
+}
+
+
+/* ==========================================
+   Top Entities by Mentions Table
+   ========================================== */
+
+.top-entities-container {
+    max-height: 390px !important;
+    overflow-y: auto !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 1px !important;
+    background-color: rgb(255, 255, 255) !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02) !important;
+}
+
+.top-entities-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-family: sans-serif !important;
+    font-size: 0.85rem !important;
+}
+
+.top-entities-thead {
+    position: sticky !important;
+    top: 0 !important;
+    background-color: #ffffff !important;
+    border-bottom: 2px solid #e2e8f0 !important;
+    z-index: 100 !important;
+}
+
+.top-entities-th-left {
+    padding: 10px 12px !important;
+    text-align: left !important;
+    font-weight: 600 !important;
+    color: #475569 !important;
+}
+
+.top-entities-th-right {
+    padding: 10px 12px !important;
+    text-align: right !important;
+    font-weight: 600 !important;
+    color: #475569 !important;
+}
+
+.top-entities-tr {
+    border-bottom: 1px solid #f1f5f9 !important;
+}
+
+.top-entities-td-name {
+    padding: 8px 12px !important;
+    font-weight: 500 !important;
+    color: #1e293b !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 180px !important;
+}
+
+.top-entities-td-count {
+    padding: 8px 12px !important;
+    text-align: right !important;
+    font-weight: 600 !important;
+    color: #2563eb !important;
+}
+
+
+/* ==========================================
+   Community Summaries Status Box
+   ========================================== */
+
+.status-box {
+    border-radius: 12px !important;
+    padding: 12px 16px !important;
+    margin-bottom: 20px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+.status-ready {
+    background-color: #f0fdf4 !important;
+    border: 1px solid #bbf7d0 !important;
+}
+
+.status-ready-text {
+    font-weight: 600 !important;
+    color: #166534 !important;
+    font-size: 0.9rem !important;
+}
+
+.status-generating {
+    background-color: #fef8e6 !important;
+    border: 1px solid #fef3c7 !important;
+}
+
+.status-generating-text {
+    font-weight: 600 !important;
+    color: #854d0e !important;
+    font-size: 0.9rem !important;
+}
+
+.status-error {
+    background-color: #fff5f5 !important;
+    border: 1px solid #fee2e2 !important;
+}
+
+.status-error-text {
+    font-weight: 600 !important;
+    color: #991b1b !important;
+    font-size: 0.9rem !important;
+}
+
+.status-pending {
+    background-color: #f1f5f9 !important;
+    border: 1px solid #e2e8f0 !important;
+}
+
+.status-pending-text {
+    font-weight: 600 !important;
+    color: #334155 !important;
+    font-size: 0.9rem !important;
+}
+
+.status-indicator {
+    display: inline-block !important;
+    width: 10px !important;
+    height: 10px !important;
+    border-radius: 50% !important;
+}
+
+.status-indicator-ready {
+    background-color: #22c55e !important;
+}
+
+.status-indicator-generating {
+    background-color: #eab308 !important;
+    animation: pulse 1.5s infinite ease-in-out !important;
+}
+
+.status-indicator-error {
+    background-color: #ef4444 !important;
+}
+
+.status-indicator-pending {
+    background-color: #64748b !important;
+}
+
+
+/* ==========================================
+   Edge Tooltips & Source Scores
+   ========================================== */
+
+.edge-tooltip {
+    font-size: 10px !important;
+    color: #2563eb !important;
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    padding: 2px 6px !important;
+    border-radius: 4px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05) !important;
+    display: inline-block !important;
+    white-space: nowrap !important;
+}
+
+.source-score {
+    color: #aaa !important;
+    font-size: 0.75rem !important;
+}
+
+/* Header Sparkles SVG */
+.sparkles-icon {
+    vertical-align: middle !important;
+    margin-right: 20px !important;
+    margin-top: -15px !important;
+}
+
+/* Stats box inline SVG */
+.stat-box-svg {
+    vertical-align: middle !important;
+}

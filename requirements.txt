@@ -1,0 +1,16 @@
+python-dotenv
+chromadb
+sentence-transformers
+rank-bm25
+spacy
+streamlit
+numpy
+tqdm
+pandas
+tiktoken
+openai
+groq
+google-genai
+pypdf
+python-docx
+openpyxl

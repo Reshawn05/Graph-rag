@@ -1,0 +1,15 @@
+body {
+  background-color: transparent;
+  margin: 0;
+  padding: 10px;
+  font-family: sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+.mermaid {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
