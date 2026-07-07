@@ -983,6 +983,9 @@ with st.sidebar:
         st.markdown('<div class="sidebar-section-title">Active Documents</div>', unsafe_allow_html=True)
         import glob
         for src in st.session_state.active_sources:
+            # Truncate long document names for display to keep them on one line
+            display_name = src if len(src) <= 25 else src[:22] + "..."
+            
             # Find file in static/ or tmp/ to get filename with extension
             matches = glob.glob(f"./static/{src}.*") + glob.glob(f"./tmp/{src}.*")
             if matches:
@@ -998,10 +1001,10 @@ with st.sidebar:
                 else:
                     filepath = first_match
                 st.markdown('<div class="active-doc-card"></div>', unsafe_allow_html=True)
-                if st.button(src, key=f"btn_view_{src}", use_container_width=True):
+                if st.button(display_name, key=f"btn_view_{src}", use_container_width=True):
                     show_document_dialog(filepath)
             else:
-                st.markdown(f'<div class="active-doc-card"><span class="active-doc-tag">{src}</span></div>', unsafe_allow_html=True)
+                st.markdown(f'<div class="active-doc-card"><span class="active-doc-tag">{display_name}</span></div>', unsafe_allow_html=True)
 
     # ── Graph Stats ────────────────────────────────────────────────────────────
     if st.session_state.ingested and st.session_state.rag:

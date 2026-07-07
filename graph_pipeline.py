@@ -3,6 +3,8 @@ import os
 import json
 import pickle
 import hashlib
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from dataclasses import dataclass
 from typing import List, Tuple, Dict, Optional, Callable
@@ -400,6 +402,7 @@ class GraphRAG:
         self.bm25_index   = BM25Index()
         self.reranker     = Reranker()
 
+        self._lock = threading.RLock()
         self.graph: nx.Graph                 = nx.Graph()
         self._entity_to_chunks: Dict[str, set] = {}   # entity → set of "source_chunkid" keys
         self._communities: Dict[int, dict]     = {}
@@ -514,27 +517,43 @@ class GraphRAG:
 
     def _build_graph(self, chunks: List[TextChunk]):
         """Extract entities from chunks and add nodes/edges to the co-occurrence graph."""
-        for chunk in tqdm(chunks, desc="Building entity graph", leave=False):
-            entities = self.extract_entities(chunk.text)
-            if not entities:
-                continue
+        nlp = self._get_nlp()
+        texts = [chunk.text for chunk in chunks]
+        
+        # Batch process using spaCy nlp.pipe
+        docs = list(tqdm(nlp.pipe(texts, batch_size=32), total=len(texts), desc="Extracting entities (batched)", leave=False))
+        
+        with self._lock:
+            for chunk, doc in zip(chunks, docs):
+                seen = set()
+                entities = []
+                for ent in doc.ents:
+                    if ent.label_ in _ENTITY_LABELS:
+                        name = ent.text.strip().lower()
+                        if len(name) > 2 and not re.match(r"^\d+[\d\s,\.]*$", name):
+                            if name not in seen:
+                                seen.add(name)
+                                entities.append(name)
+                
+                if not entities:
+                    continue
+                    
+                chunk_key = f"{chunk.source}_{chunk.chunk_id}"
+                for ent in entities:
+                    if not self.graph.has_node(ent):
+                        self.graph.add_node(ent, count=0)
+                    self.graph.nodes[ent]["count"] += 1
+                    if ent not in self._entity_to_chunks:
+                        self._entity_to_chunks[ent] = set()
+                    self._entity_to_chunks[ent].add(chunk_key)
 
-            chunk_key = f"{chunk.source}_{chunk.chunk_id}"
-            for ent in entities:
-                if not self.graph.has_node(ent):
-                    self.graph.add_node(ent, count=0)
-                self.graph.nodes[ent]["count"] += 1
-                if ent not in self._entity_to_chunks:
-                    self._entity_to_chunks[ent] = set()
-                self._entity_to_chunks[ent].add(chunk_key)
-
-            # Co-occurrence edges within the same chunk
-            for i, e1 in enumerate(entities):
-                for e2 in entities[i + 1:]:
-                    if self.graph.has_edge(e1, e2):
-                        self.graph[e1][e2]["weight"] += 1
-                    else:
-                        self.graph.add_edge(e1, e2, weight=1)
+                # Co-occurrence edges within the same chunk
+                for i, e1 in enumerate(entities):
+                    for e2 in entities[i + 1:]:
+                        if self.graph.has_edge(e1, e2):
+                            self.graph[e1][e2]["weight"] += 1
+                        else:
+                            self.graph.add_edge(e1, e2, weight=1)
 
     # ── Community Detection (all components) ──────────────────────────────────
 
@@ -595,40 +614,55 @@ class GraphRAG:
     # ── Community Summaries ────────────────────────────────────────────────────
 
     def generate_summaries(self, llm_fn: Callable, force: bool = False):
-        """Generate a 2-3 sentence LLM summary for each community."""
+        """Generate a 2-3 sentence LLM summary for each community concurrently."""
         chunk_lookup = self._make_chunk_lookup()
         generated    = 0
 
-        for comm_id, comm_data in self._communities.items():
-            if comm_data["summary"] and not force:
-                continue
-            # Skip tiny singletons — not informative
-            if len(comm_data["entities"]) < 2:
-                comm_data["summary"] = f"Single entity cluster: {comm_data['entities'][0] if comm_data['entities'] else '—'}"
-                continue
+        tasks = []
+        with self._lock:
+            for comm_id, comm_data in self._communities.items():
+                if comm_data["summary"] and not force:
+                    continue
+                # Skip tiny singletons — not informative
+                if len(comm_data["entities"]) < 2:
+                    comm_data["summary"] = f"Single entity cluster: {comm_data['entities'][0] if comm_data['entities'] else '—'}"
+                    continue
 
-            top_entities = comm_data["entities"][:15]
-            sample_keys  = comm_data["chunk_keys"][:6]
-            sample_texts = [chunk_lookup[k].text for k in sample_keys if k in chunk_lookup]
-            context      = "\n\n".join(sample_texts[:5]) if sample_texts else "(no text available)"
+                top_entities = comm_data["entities"][:15]
+                sample_keys  = comm_data["chunk_keys"][:6]
+                sample_texts = [chunk_lookup[k].text for k in sample_keys if k in chunk_lookup]
+                context      = "\n\n".join(sample_texts[:5]) if sample_texts else "(no text available)"
 
-            prompt = (
-                f"You are analyzing a cluster of entities extracted from research/document files.\n\n"
-                f"Key entities in this cluster: {', '.join(top_entities)}\n\n"
-                f"Relevant document excerpts:\n{context}\n\n"
-                f"Write a 2-3 sentence summary describing the topic/theme this cluster represents. "
-                f"Be specific and grounded in the document content."
-            )
-            try:
-                summary = llm_fn(prompt)
-            except Exception as e:
-                summary = f"Cluster covering: {', '.join(top_entities[:5])} (auto-summary unavailable: {e})"
+                prompt = (
+                    f"You are analyzing a cluster of entities extracted from research/document files.\n\n"
+                    f"Key entities in this cluster: {', '.join(top_entities)}\n\n"
+                    f"Relevant document excerpts:\n{context}\n\n"
+                    f"Write a 2-3 sentence summary describing the topic/theme this cluster represents. "
+                    f"Be specific and grounded in the document content."
+                )
+                tasks.append((comm_id, prompt, top_entities))
 
-            comm_data["summary"] = summary
-            generated += 1
+        if tasks:
+            print(f"Generating {len(tasks)} community summaries concurrently...")
+            def fetch_summary(task):
+                comm_id, prompt, top_entities = task
+                try:
+                    summary = llm_fn(prompt)
+                except Exception as e:
+                    summary = f"Cluster covering: {', '.join(top_entities[:5])} (auto-summary unavailable: {e})"
+                return comm_id, summary
+
+            with ThreadPoolExecutor(max_workers=10) as executor:
+                results = list(executor.map(fetch_summary, tasks))
+                
+            with self._lock:
+                for comm_id, summary in results:
+                    self._communities[comm_id]["summary"] = summary
+                    generated += 1
 
         print(f"Generated {generated} community summaries.")
-        self._cache_summary_embeddings()
+        with self._lock:
+            self._cache_summary_embeddings()
         # Persist updated state
         self.save_state()
 
@@ -663,12 +697,13 @@ class GraphRAG:
             summaries - list of community summary strings used (may be empty)
             entities  - set of entities involved in the query path
         """
-        if mode == "local":
-            return self._local_query(question)
-        elif mode == "global":
-            return self._global_query(question)
-        else:
-            return self._hybrid_query(question)
+        with self._lock:
+            if mode == "local":
+                return self._local_query(question)
+            elif mode == "global":
+                return self._global_query(question)
+            else:
+                return self._hybrid_query(question)
 
     def _local_query(self, question: str) -> dict:
         """
@@ -869,52 +904,104 @@ class GraphRAG:
     # ── State Persistence ──────────────────────────────────────────────────────
 
     def save_state(self):
-        """Save graph, entity mappings, communities, and ingested sources to disk."""
-        state = {
-            "graph":                        self.graph,
-            "entity_to_chunks":             self._entity_to_chunks,
-            "communities":                  self._communities,
-            "ingested_sources":             self._ingested_sources,
-            "community_summary_embeddings": self._community_summary_embeddings,
-            "community_ids_ordered":        self._community_ids_ordered,
-        }
-        path = self.persist_dir / "graph_state.pkl"
-        with open(path, "wb") as f:
-            pickle.dump(state, f)
-        print(f"Graph state saved ({self.graph.number_of_nodes()} nodes, "
-              f"{len(self._communities)} communities).")
+        """Save graph, entity mappings, communities, and ingested sources to disk in a secure JSON format."""
+        from networkx.readwrite import json_graph
+        
+        with self._lock:
+            # Convert set to lists in entity_to_chunks
+            serializable_entity_to_chunks = {k: list(v) for k, v in self._entity_to_chunks.items()}
+            
+            # Convert numpy array to list
+            embeddings_list = (
+                self._community_summary_embeddings.tolist() 
+                if self._community_summary_embeddings is not None 
+                else None
+            )
+            
+            state = {
+                "graph": json_graph.node_link_data(self.graph),
+                "entity_to_chunks": serializable_entity_to_chunks,
+                "communities": self._communities,  # keys will be cast to strings in JSON
+                "ingested_sources": self._ingested_sources,
+                "community_summary_embeddings": embeddings_list,
+                "community_ids_ordered": self._community_ids_ordered,
+            }
+            
+            path = self.persist_dir / "graph_state.json"
+            try:
+                with open(path, "w", encoding="utf-8") as f:
+                    json.dump(state, f, ensure_ascii=False, indent=2)
+                print(f"Graph state saved to JSON ({self.graph.number_of_nodes()} nodes, "
+                      f"{len(self._communities)} communities).")
+                # Remove old pickle file if it exists to clean up
+                pkl_path = self.persist_dir / "graph_state.pkl"
+                if pkl_path.exists():
+                    pkl_path.unlink(missing_ok=True)
+            except Exception as e:
+                print(f"Error saving state to JSON: {e}")
 
     def load_state(self) -> bool:
         """
-        Restore graph state from disk. Returns True if successful.
+        Restore graph state from disk. Support secure JSON format with fallback to legacy PKL format.
         Also rebuilds BM25 from cached chunk JSON files.
         """
-        path = self.persist_dir / "graph_state.pkl"
-        if not path.exists():
+        json_path = self.persist_dir / "graph_state.json"
+        pkl_path = self.persist_dir / "graph_state.pkl"
+        
+        if not json_path.exists() and not pkl_path.exists():
             return False
+            
         try:
-            with open(path, "rb") as f:
-                state = pickle.load(f)
-
-            self.graph                          = state["graph"]
-            self._entity_to_chunks              = state["entity_to_chunks"]
-            self._communities                   = state["communities"]
-            self._ingested_sources              = state.get("ingested_sources", {})
-            self._community_summary_embeddings = state.get("community_summary_embeddings", None)
-            self._community_ids_ordered        = state.get("community_ids_ordered", [])
-
+            with self._lock:
+                # 1. Load state dictionary
+                if json_path.exists():
+                    from networkx.readwrite import json_graph
+                    with open(json_path, "r", encoding="utf-8") as f:
+                        state = json.load(f)
+                    
+                    # Restore NetworkX Graph
+                    self.graph = json_graph.node_link_graph(state["graph"])
+                    
+                    # Restore entity to chunks (convert lists back to sets)
+                    self._entity_to_chunks = {k: set(v) for k, v in state["entity_to_chunks"].items()}
+                    
+                    # Restore communities (convert keys back to integers)
+                    self._communities = {int(k): v for k, v in state["communities"].items()}
+                    
+                    self._ingested_sources = state.get("ingested_sources", {})
+                    
+                    # Restore community summary embeddings
+                    embs = state.get("community_summary_embeddings", None)
+                    self._community_summary_embeddings = np.array(embs) if embs is not None else None
+                    
+                    self._community_ids_ordered = state.get("community_ids_ordered", [])
+                    print("Graph state restored from JSON.")
+                else:
+                    # Fallback to legacy pickle
+                    with open(pkl_path, "rb") as f:
+                        state = pickle.load(f)
+                    self.graph = state["graph"]
+                    self._entity_to_chunks = state["entity_to_chunks"]
+                    self._communities = state["communities"]
+                    self._ingested_sources = state.get("ingested_sources", {})
+                    self._community_summary_embeddings = state.get("community_summary_embeddings", None)
+                    self._community_ids_ordered = state.get("community_ids_ordered", [])
+                    print("Graph state restored from legacy PKL.")
+                    
             # Rebuild _all_chunks + BM25 from per-source JSON cache
             self._rebuild_chunks_from_cache()
-
-            # Rebuild community summary embeddings if summaries exist and are not already cached
-            if self.has_summaries() and self._community_summary_embeddings is None:
-                self._cache_summary_embeddings()
-
-            print(f"Graph state restored: {self.graph.number_of_nodes()} entities, "
-                  f"{len(self._ingested_sources)} sources, "
-                  f"{len(self._communities)} communities.")
+            
+            with self._lock:
+                # Rebuild community summary embeddings if summaries exist and are not already cached
+                if self.has_summaries() and self._community_summary_embeddings is None:
+                    self._cache_summary_embeddings()
+                    
+                # Migrate to JSON if loaded from pickle
+                if not json_path.exists() and pkl_path.exists():
+                    self.save_state()
+                    
             return True
-
+            
         except Exception as e:
             print(f"Could not restore graph state: {e}")
             return False
