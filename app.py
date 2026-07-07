@@ -197,7 +197,38 @@ st.set_page_config(
 
 st.markdown(f"<style>{load_css('main.css')}</style>", unsafe_allow_html=True)
 
-# reload comment 13
+# reload comment 17
+
+import streamlit.components.v1 as _components
+
+# ─── Expander Icon JS Tagger ──────────────────────────────────────────────────
+# st.markdown strips <script> tags. Use components.html which runs in an iframe.
+# window.parent.document accesses the main Streamlit page DOM from the iframe.
+_components.html("""
+<script>
+(function() {
+    function tagExpanders() {
+        var doc = window.parent.document;
+        var sidebar = doc.querySelector('section[data-testid="stSidebar"]');
+        if (!sidebar) return;
+        var expanders = sidebar.querySelectorAll('[data-testid="stExpander"]');
+        if (expanders.length > 0) {
+            expanders[0].classList.remove('expander-rag-settings');
+            expanders[0].classList.add('expander-workspace');
+        }
+        if (expanders.length > 1) {
+            expanders[1].classList.remove('expander-workspace');
+            expanders[1].classList.add('expander-rag-settings');
+        }
+    }
+    var obs = new MutationObserver(tagExpanders);
+    obs.observe(window.parent.document.body, { childList: true, subtree: true });
+    tagExpanders();
+    setTimeout(tagExpanders, 500);
+    setTimeout(tagExpanders, 1500);
+})();
+</script>
+""", height=0)
 
 # ─── Session State ────────────────────────────────────────────────────────────
 
@@ -213,6 +244,7 @@ def init_state():
         "provider":       "Gemini",
         "summary_thread": None,
         "suggestion_hash": None,
+        "workspace":      "default",
     }
     for k, v in defaults.items():
         if k not in st.session_state:
@@ -223,12 +255,22 @@ init_state()
 USER_AVATAR = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%23eff6ff'/><g transform='translate(4, 4)' stroke='%232563eb' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'><path d='M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2'/><circle cx='12' cy='7' r='4'/></g></svg>"
 ASSISTANT_AVATAR = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%23f5f3ff'/><g transform='translate(4, 4)' stroke='%237c3aed' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'><path d='M12 8V4H8'/><rect width='16' height='12' x='4' y='8' rx='2'/><path d='M2 14h2'/><path d='M20 14h2'/><path d='M15 13v2'/><path d='M9 13v2'/></g></svg>"
 
+def get_workspace_path(workspace_name: str) -> str:
+    """Return the filesystem directory path for a workspace."""
+    if workspace_name == "default":
+        return "./graph_store"
+    else:
+        p = Path("./graph_store") / "workspaces" / workspace_name
+        p.mkdir(parents=True, exist_ok=True)
+        return str(p)
+
 @st.cache_resource
 def get_rag_instance(persist_dir: str):
     from graph_pipeline import GraphRAG
     import os
     rag = GraphRAG(persist_dir=persist_dir)
-    if os.path.exists(os.path.join(persist_dir, "graph_state.pkl")):
+    # Check for both JSON (new) and PKL (legacy) state files
+    if os.path.exists(os.path.join(persist_dir, "graph_state.json")) or os.path.exists(os.path.join(persist_dir, "graph_state.pkl")):
         try:
             rag.load_state()
         except Exception as e:
@@ -236,15 +278,20 @@ def get_rag_instance(persist_dir: str):
     return rag
 
 # ─── Restore State on Startup ────────────────────────────────────────────────
+if "workspace" not in st.session_state:
+    st.session_state.workspace = "default"
+
+workspace_path = get_workspace_path(st.session_state.workspace)
+
 if st.session_state.rag is None:
     try:
-        rag = get_rag_instance("./graph_store")
+        rag = get_rag_instance(workspace_path)
         st.session_state.rag = rag
         if rag._ingested_sources:
             st.session_state.ingested = True
             st.session_state.active_sources = list(rag._ingested_sources.keys())
     except Exception as e:
-        print(f"Failed to auto-restore RAG state: {e}")
+        print(f"Failed to auto-restore RAG state for workspace '{st.session_state.workspace}': {e}")
 
 
 # ─── Visualization Helpers ────────────────────────────────────────────────────
@@ -449,6 +496,197 @@ def find_relationship_details(u: str, v: str, rag) -> tuple:
         print(f"Error finding relationship details: {e}")
         
     return None, "connected to"
+
+
+def generate_graph_data(entities: list, graph, rag=None) -> dict:
+    """Generate node/edge data structures for Vis.js rendering."""
+    if not entities:
+        return {"nodes": [], "edges": []}
+        
+    nodes = []
+    edges = []
+    
+    max_count = 1
+    for ent in entities:
+        if ent in graph:
+            max_count = max(max_count, graph.nodes[ent].get("count", 1))
+            
+    for ent in entities:
+        count = graph.nodes[ent].get("count", 1) if ent in graph else 1
+        # Calculate size based on mentions
+        size = 12 + (count / max_count) * 16
+        
+        nodes.append({
+            "id": ent,
+            "label": ent.title(),
+            "size": size,
+            "title": f"<strong>Entity:</strong> {ent.title()}<br><strong>Mentions:</strong> {count}"
+        })
+        
+    added_edges = set()
+    for i, u in enumerate(entities):
+        for v in entities[i+1:]:
+            if u in graph and v in graph and graph.has_edge(u, v):
+                edge_key = tuple(sorted([u, v]))
+                if edge_key not in added_edges:
+                    added_edges.add(edge_key)
+                    _, concise_label = find_relationship_details(u, v, rag)
+                    
+                    edges.append({
+                        "from": u,
+                        "to": v,
+                        "label": concise_label,
+                        "title": concise_label,
+                    })
+                    
+    return {"nodes": nodes, "edges": edges}
+
+
+def render_vis_graph(graph_data: dict) -> str:
+    """Generate HTML rendering code for Vis.js network graph."""
+    import json
+    nodes_json = json.dumps(graph_data["nodes"])
+    edges_json = json.dumps(graph_data["edges"])
+    
+    html = f"""
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="utf-8">
+        <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+        <style type="text/css">
+            #mynetwork {{
+                width: 100%;
+                height: 100%;
+                border: none;
+                background-color: #f8fafc;
+                border-radius: 8px;
+            }}
+            body, html {{
+                margin: 0;
+                padding: 0;
+                width: 100%;
+                height: 100%;
+                overflow: hidden;
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            }}
+            div.vis-network div.vis-tooltip {{
+                background-color: #1e293b;
+                color: #f8fafc;
+                border: none;
+                border-radius: 6px;
+                padding: 8px 12px;
+                font-size: 12px;
+                box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            }}
+        </style>
+    </head>
+    <body>
+        <div id="mynetwork"></div>
+        <script type="text/javascript">
+            const rawNodes = {nodes_json};
+            const rawEdges = {edges_json};
+            
+            const nodes = rawNodes.map(node => ({{
+                id: node.id,
+                label: node.label,
+                value: node.size,
+                title: node.title,
+                shape: 'dot',
+                color: {{
+                    background: '#eff6ff',
+                    border: '#3b82f6',
+                    highlight: {{
+                        background: '#3b82f6',
+                        border: '#1d4ed8'
+                    }},
+                    hover: {{
+                        background: '#dbeafe',
+                        border: '#2563eb'
+                    }}
+                }},
+                font: {{
+                    color: '#1e293b',
+                    size: 13,
+                    face: 'inherit',
+                    strokeWidth: 3,
+                    strokeColor: '#f8fafc'
+                }},
+                shadow: true
+            }}));
+            
+            const edges = rawEdges.map(edge => ({{
+                from: edge.from,
+                to: edge.to,
+                label: edge.label,
+                title: edge.title,
+                width: 1.5,
+                color: {{
+                    color: '#94a3b8',
+                    highlight: '#3b82f6',
+                    hover: '#64748b'
+                }},
+                font: {{
+                    color: '#475569',
+                    size: 10,
+                    align: 'middle',
+                    face: 'inherit',
+                    strokeWidth: 2,
+                    strokeColor: '#f8fafc'
+                }},
+                smooth: {{
+                    type: 'dynamic',
+ Roundness: 0.5
+                }}
+            }}));
+            
+            const container = document.getElementById('mynetwork');
+            const data = {{
+                nodes: new vis.DataSet(nodes),
+                edges: new vis.DataSet(edges)
+            }};
+            const options = {{
+                nodes: {{
+                    scaling: {{
+                        min: 14,
+                        max: 30
+                    }}
+                }},
+                edges: {{
+                    hoverWidth: 1.5,
+                    selectionWidth: 1.5
+                }},
+                interaction: {{
+                    hover: true,
+                    zoomView: true,
+                    dragView: true,
+                    dragNodes: true,
+                    tooltipDelay: 200
+                }},
+                physics: {{
+                    enabled: true,
+                    solver: 'barnesHut',
+                    barnesHut: {{
+                        gravitationalConstant: -2000,
+                        centralGravity: 0.3,
+                        springLength: 95,
+                        springConstant: 0.04,
+                        damping: 0.09,
+                        avoidOverlap: 0.1
+                    }},
+                    stabilization: {{
+                        enabled: true,
+                        iterations: 150,
+                        updateInterval: 25
+                    }}
+                }}
+            }};
+            const network = new vis.Network(container, data, options);
+        </script>
+    </body>
+    </html>
+    """
+    return html
 
 
 def generate_mermaid_code(entities: list, graph, rag=None) -> str:
@@ -868,7 +1106,57 @@ with st.sidebar:
     </div>
     """, unsafe_allow_html=True)
 
-    st.markdown('<div class="sidebar-section-title">Configuration</div>', unsafe_allow_html=True)
+    st.markdown('<div class="sidebar-section-title">Workspaces</div>', unsafe_allow_html=True)
+    
+    # List existing workspaces
+    workspaces_dir = Path("./graph_store") / "workspaces"
+    existing_workspaces = ["default"]
+    if workspaces_dir.exists():
+        existing_workspaces.extend([d.name for d in workspaces_dir.iterdir() if d.is_dir()])
+        
+    if st.session_state.workspace not in existing_workspaces:
+        existing_workspaces.append(st.session_state.workspace)
+        
+    selected_ws = st.selectbox(
+        "Active Workspace",
+        options=existing_workspaces,
+        index=existing_workspaces.index(st.session_state.workspace),
+        key="selected_workspace_dropdown"
+    )
+    
+    if selected_ws != st.session_state.workspace:
+        st.session_state.workspace = selected_ws
+        # Reset session state for workspace switch
+        st.session_state.rag = None
+        st.session_state.ingested = False
+        st.session_state.active_sources = []
+        st.session_state.messages = []
+        st.session_state.ingest_stats_list = []
+        st.session_state.suggestion_hash = None
+        st.rerun()
+        
+    st.markdown('<div class="workspace-expander"></div>', unsafe_allow_html=True)
+    with st.expander("Create New Workspace", expanded=False):
+        new_ws_name = st.text_input("Workspace Name", key="new_workspace_input")
+        st.markdown('<div class="btn-create-workspace"></div>', unsafe_allow_html=True)
+        if st.button("Create Workspace", use_container_width=True):
+            clean_name = "".join([c for c in new_ws_name if c.isalnum() or c in ("-", "_")]).strip()
+            if clean_name and clean_name != "default":
+                st.session_state.workspace = clean_name
+                st.session_state.rag = None
+                st.session_state.ingested = False
+                st.session_state.active_sources = []
+                st.session_state.messages = []
+                st.session_state.ingest_stats_list = []
+                st.session_state.suggestion_hash = None
+                st.success(f"Workspace '{clean_name}' created!")
+                st.rerun()
+            elif clean_name == "default":
+                st.error("Cannot create workspace named 'default'.")
+            else:
+                st.error("Invalid workspace name.")
+
+    st.markdown('<div class="sidebar-section-title config-title">Configuration</div>', unsafe_allow_html=True)
 
     st.selectbox(
         "LLM Provider",
@@ -889,6 +1177,7 @@ with st.sidebar:
         placeholder="Enter the API key..."
     )
 
+    st.markdown('<div class="rag-settings-expander"></div>', unsafe_allow_html=True)
     with st.expander("RAG Settings", expanded=False):
         chunk_size = st.slider("Chunk Size (tokens)", 200, 800, 500, 50)
         overlap    = st.slider("Overlap (tokens)",     20, 150,  80, 10)
@@ -1115,7 +1404,11 @@ else:
                 st.markdown(msg["content"])
 
                 if msg["role"] == "assistant":
-                    if msg.get("mermaid_code"):
+                    if msg.get("graph_data"):
+                        st.markdown("#### **Interactive Entity Map**")
+                        import streamlit.components.v1 as components
+                        components.html(render_vis_graph(msg["graph_data"]), height=380)
+                    elif msg.get("mermaid_code"):
                         st.markdown("#### **Entity Relationship Map**")
                         import streamlit.components.v1 as components
                         graph_height = get_mermaid_height(msg["mermaid_code"])
@@ -1266,13 +1559,12 @@ else:
                         if not relevant_entities:
                             relevant_entities = entities
                         selected_entities = select_top_connected_entities(relevant_entities, rag.graph, max_entities=15)
-                        mermaid_code = generate_mermaid_code(selected_entities, rag.graph, rag)
+                        graph_data = generate_graph_data(selected_entities, rag.graph, rag)
                         
-                        if mermaid_code:
-                            st.markdown("#### **Entity Relationship Map**")
+                        if graph_data["nodes"]:
+                            st.markdown("#### **Interactive Entity Map**")
                             import streamlit.components.v1 as components
-                            graph_height = get_mermaid_height(mermaid_code)
-                            components.html(render_mermaid(mermaid_code), height=graph_height)
+                            components.html(render_vis_graph(graph_data), height=380)
 
                         mode_css = f"mode-{actual_mode.split('_')[0]}"
                         st.markdown(f'<span class="{mode_css}">Mode: {actual_mode}</span>', unsafe_allow_html=True)
@@ -1304,7 +1596,7 @@ else:
                             "summaries": summaries,
                             "entities":  entities,
                             "hits":      hits,
-                            "mermaid_code": mermaid_code
+                            "graph_data": graph_data
                         })
 
                     except Exception as e:

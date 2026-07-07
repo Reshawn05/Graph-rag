@@ -24,7 +24,7 @@
     margin-bottom: 0.2rem !important;
     letter-spacing: -0.5px !important;
 }
-    
+
 /* Main Page subtitle header description text */
 .subtitle {
     color: #4b5563 !important;
@@ -94,7 +94,7 @@ section[data-testid="stSidebar"] div.stVerticalBlock {
     align-items: center !important;
     gap: 12px !important;
     margin-bottom: 24px !important;
-    margin-top: -10px !important;
+    margin-top: 15px !important;
 }
 
 /* Logo rounded box icon container background */
@@ -168,7 +168,8 @@ section[data-testid="stSidebar"] .stTextInput input {
 
 /* Custom border color on focus */
 section[data-testid="stSidebar"] .stTextInput div[data-baseweb="input"]:focus-within {
-    border-color: #ffffff !important; /* Change this to your preferred color (e.g., blue) */
+    border-color: #ffffff !important;
+    /* Change this to your preferred color (e.g., blue) */
     box-shadow: none !important;
 }
 
@@ -205,15 +206,15 @@ section[data-testid="stSidebar"] [data-testid="stExpander"] summary {
     font-weight: 600 !important;
 }
 
-/* Custom gear decoration SVG icon prefix on summaries click bar */
+/* Layout-only rule for expander summary::before pseudo-element (icon set by rules below) */
 section[data-testid="stSidebar"] [data-testid="stExpander"] summary::before {
     content: "" !important;
     display: inline-block !important;
     width: 14px !important;
     height: 14px !important;
     margin-right: 8px !important;
+    margin-top: 3px !important;
     vertical-align: middle !important;
-    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%2364748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>') !important;
     background-repeat: no-repeat !important;
     background-position: center !important;
     background-size: contain !important;
@@ -1199,7 +1200,7 @@ div[data-testid="stChatInput"]::after {
     border: 1px solid #e2e8f0 !important;
     border-radius: 1px !important;
     background-color: rgb(255, 255, 255) !important;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.02) !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02) !important;
 }
 
 .top-entities-table {
@@ -1347,7 +1348,7 @@ div[data-testid="stChatInput"]::after {
     padding: 2px 6px !important;
     border-radius: 4px !important;
     font-weight: 600 !important;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05) !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05) !important;
     display: inline-block !important;
     white-space: nowrap !important;
 }
@@ -1367,4 +1368,56 @@ div[data-testid="stChatInput"]::after {
 /* Stats box inline SVG */
 .stat-box-svg {
     vertical-align: middle !important;
+}
+
+
+/* ==========================================
+   Workspace Selector & Expander Styles
+   ========================================== */
+
+/* Folder icon for Workspace expander (tagged by JS as .expander-workspace) */
+[data-testid="stExpander"].expander-workspace summary::before {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%233b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>') !important;
+}
+
+/* Gear icon for RAG Settings expander (tagged by JS as .expander-rag-settings) */
+[data-testid="stExpander"].expander-rag-settings summary::before {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%2364748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>') !important;
+}
+
+/* Light grey input box inside the workspace expander for contrast */
+section[data-testid="stSidebar"] [data-testid="stExpander"] .stTextInput input {
+    background-color: #f1f5f9 !important;
+    color: #1e293b !important;
+    border: 1px solid #d5d5d5 !important;
+    border-radius: 6px !important;  
+}   
+
+/* Custom focus border for the workspace input box */
+section[data-testid="stSidebar"] [data-testid="stExpander"] .stTextInput div[data-baseweb="input"]:focus-within {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 1px #3b82f6 !important;
+}
+
+/* Custom premium styling for the create workspace action button */
+div[data-testid="element-container"]:has(.btn-create-workspace)+div[data-testid="element-container"] button {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+    color: white !important;
+    border-radius: 10px !important;
+    border: none !important;
+    font-weight: 600 !important;
+    padding: 8px 16px !important;
+    box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2) !important;
+    transition: all 0.2s ease-in-out !important;
+    margin-top: -20px !important;
+}
+
+div[data-testid="element-container"]:has(.btn-create-workspace)+div[data-testid="element-container"] button:hover {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+    box-shadow: 0 6px 15px -3px rgba(29, 78, 216, 0.35) !important;
+    transform: translateY(-1px) !important;
+}
+
+div[data-testid="element-container"]:has(.btn-create-workspace)+div[data-testid="element-container"] button:active {
+    transform: translateY(1px) !important;
 }
