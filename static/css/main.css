@@ -1,12 +1,128 @@
 /* ==========================================
+   Design System & Theme Tokens
+   ========================================== */
+
+/* Theme Variables */
+:root,
+[data-theme="dark"] {
+    --bg-primary: radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.08) 0px, transparent 50%),
+        #0c1b3f !important;
+    --bg-bottom-bar: #06122f !important;
+    /* Slate 900 */
+    --bg-sidebar: linear-gradient(180deg, #233a79 0%, #00216f 100%) !important;
+    --bg-card: #1e293b !important;
+    /* Slate 800 */
+    --bg-input: #334155 !important;
+    /* Slate 700 */
+    --border-color: #334155 !important;
+    --text-primary: #f8fafc !important;
+    /* Slate 50 */
+    --text-secondary: #cbd5e1 !important;
+    /* Slate 300 */
+    --text-muted: #64748b !important;
+    /* Slate 500 */
+    --accent-blue: #3b82f6 !important;
+    --accent-blue-hover: #2563eb !important;
+    --accent-purple: #8b5cf6 !important;
+    --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -1px rgba(0, 0, 0, 0.1) !important;
+    --input-text: #ffffff !important;
+    --status-ready-bg: #064e3b !important;
+    --status-ready-text: #34d399 !important;
+    --status-generating-bg: #78350f !important;
+    --status-generating-text: #fbbf24 !important;
+    --status-error-bg: #7f1d1d !important;
+    --status-error-text: #f87171 !important;
+    --chunk-box-bg: #064e3b22 !important;
+    --chunk-box-border: #10b981 !important;
+    --summary-box-bg: #1e1b4b !important;
+    --summary-box-border: #6366f1 !important;
+
+    /* Sidebar specific variables in dark mode */
+    --text-sidebar: #ffffff !important;
+    --text-sidebar-muted: rgba(255, 255, 255, 0.7) !important;
+    --bg-sidebar-input: rgba(255, 255, 255, 0.15) !important;
+    --border-sidebar-input: rgba(255, 255, 255, 0.25) !important;
+    --text-sidebar-input: #ffffff !important;
+    --text-sidebar-placeholder: #ffffff !important;
+    --btn-sidebar-bg: #ffffff !important;
+    --btn-sidebar-text: #000000 !important;
+    --btn-sidebar-hover-bg: #3b82f6 !important;
+    --btn-sidebar-hover-text: #ffffff !important;
+
+    /* Document previews/dialog variables */
+    --bg-dialog: #1e293b !important;
+    --text-dialog: #ffffff !important;
+
+    /* SVG Assets */
+    --svg-gear: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%2394a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>') !important;
+    --svg-upload: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%233b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l-4-4-4 4M12 12v9"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>') !important;
+    --svg-folder: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%233b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>') !important;
+    --svg-doc: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%233b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>') !important;
+}
+
+[data-theme="light"] {
+    --bg-primary: radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.05) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.05) 0px, transparent 50%),
+        #ffffff !important;
+    --bg-bottom-bar: #ffffff !important;
+    /* Slate 50 */
+    --bg-sidebar: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%) !important;
+    --bg-card: #ffffff !important;
+    --bg-input: #f1f5f9 !important;
+    --border-color: #e2e8f0 !important;
+    --text-primary: #0f172a !important;
+    /* Slate 900 */
+    --text-secondary: #334155 !important;
+    /* Slate 700 */
+    --text-muted: #64748b !important;
+    /* Slate 500 */
+    --accent-blue: #2563eb !important;
+    --accent-blue-hover: #1d4ed8 !important;
+    --accent-purple: #7c3aed !important;
+    --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.02) !important;
+    --input-text: #0f172a !important;
+    --status-ready-bg: #f0fdf4 !important;
+    --status-ready-text: #166534 !important;
+    --status-generating-bg: #fffbeb !important;
+    --status-generating-text: #92400e !important;
+    --status-error-bg: #fef2f2 !important;
+    --status-error-text: #991b1b !important;
+    --chunk-box-bg: #f0fdf4 !important;
+    --chunk-box-border: #11998e !important;
+    --summary-box-bg: #f0f4ff !important;
+    --summary-box-border: #6366f1 !important;
+
+    /* Sidebar specific variables in light mode */
+    --text-sidebar: #ffffff !important;
+    --text-sidebar-muted: rgba(255, 255, 255, 0.8) !important;
+    --bg-sidebar-input: rgba(255, 255, 255, 0.95) !important;
+    --border-sidebar-input: #cbd5e1 !important;
+    --text-sidebar-input: #000000 !important;
+    --text-sidebar-placeholder: #64748b !important;
+    --btn-sidebar-bg: #ffffff !important;
+    --btn-sidebar-text: #000000 !important;
+    --btn-sidebar-hover-bg: #0095ff !important;
+    --btn-sidebar-hover-text: #ffffff !important;
+
+    /* Document previews/dialog variables */
+    --bg-dialog: #ffffff !important;
+    --text-dialog: #0f172a !important;
+
+    /* SVG Assets */
+    --svg-gear: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%2364748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>') !important;
+    --svg-upload: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%232563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l-4-4-4 4M12 12v9"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>') !important;
+    --svg-folder: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%232563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>') !important;
+    --svg-doc: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%232563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>') !important;
+}
+
+/* ==========================================
    Application Container & Background
    ========================================== */
 
 /* Main page layout wrapper mesh gradient background */
 .stApp {
-    background: radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.08) 0px, transparent 50%),
-        radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.08) 0px, transparent 50%),
-        #ffffff !important;
+    background: var(--bg-primary) !important;
 }
 
 
@@ -24,7 +140,7 @@
     margin-bottom: 0.2rem !important;
     letter-spacing: -0.5px !important;
 }
-    
+
 /* Main Page subtitle header description text */
 .subtitle {
     color: #4b5563 !important;
@@ -77,10 +193,9 @@ button[kind="header"] {
    Sidebar Navigation Panel
    ========================================== */
 
-/* Sidebar container vertical gradient blue background styling */
+/* Sidebar container vertical gradient background styling */
 section[data-testid="stSidebar"] {
-    background-color: #3b82f6 !important;
-    background-image: linear-gradient(180deg, #639fff 0%, #1e3a8a 100%) !important;
+    background: var(--bg-sidebar) !important;
 }
 
 /* Sidebar vertical block components spacing override */
@@ -94,25 +209,25 @@ section[data-testid="stSidebar"] div.stVerticalBlock {
     align-items: center !important;
     gap: 12px !important;
     margin-bottom: 24px !important;
-    margin-top: -10px !important;
+    margin-top: 15px !important;
 }
 
 /* Logo rounded box icon container background */
 .sidebar-logo-icon {
     font-size: 1.6rem !important;
-    background: rgba(255, 255, 255) !important;
+    background: var(--bg-card) !important;
     width: 44px !important;
     height: 44px !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
     border-radius: 12px !important;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05) !important;
+    box-shadow: var(--card-shadow) !important;
 }
 
 /* Sidebar main title branding text */
 .sidebar-logo-title {
-    color: white !important;
+    color: var(--text-sidebar) !important;
     font-weight: 700 !important;
     font-size: 1.25rem !important;
     line-height: 1.1 !important;
@@ -121,7 +236,7 @@ section[data-testid="stSidebar"] div.stVerticalBlock {
 
 /* Sidebar subtitle branding text details */
 .sidebar-logo-sub {
-    color: rgba(255, 255, 255, 0.7) !important;
+    color: var(--text-sidebar-muted) !important;
     font-size: 0.8rem !important;
     font-weight: 500 !important;
 }
@@ -130,7 +245,7 @@ section[data-testid="stSidebar"] div.stVerticalBlock {
 .sidebar-section-title {
     font-size: 20px !important;
     font-weight: 700 !important;
-    color: white !important;
+    color: var(--text-sidebar) !important;
     letter-spacing: 0.8px !important;
     margin-top: 20px !important;
     margin-bottom: 12px !important;
@@ -143,39 +258,51 @@ section[data-testid="stSidebar"] div.stVerticalBlock {
 
 /* Dropdown select boxes background layout */
 section[data-testid="stSidebar"] .stSelectbox>div>div {
-    background-color: rgba(255, 255, 255, 0.95) !important;
+    background-color: var(--bg-sidebar-input) !important;
     border-radius: 10px !important;
-    color: rgb(0, 0, 0) !important;
-    border: none !important;
+    color: var(--text-sidebar-input) !important;
+    border: 1px solid var(--border-sidebar-input) !important;
 }
 
 /* Styles all input labels inside the sidebar */
 section[data-testid="stSidebar"] label[data-testid="stWidgetLabel"] p {
-    color: rgb(255, 255, 255) !important;
-    /* Change color */
+    color: var(--text-sidebar) !important;
     font-weight: 500 !important;
-    /* Change weight */
 }
 
 
 /* Text fields input boxes background styling */
-section[data-testid="stSidebar"] .stTextInput input {
-    background-color: rgba(255, 255, 255, 0.95) !important;
+section[data-testid="stSidebar"] .stTextInput div[data-baseweb="input"] {
+    background-color: var(--bg-sidebar-input) !important;
     border-radius: 10px !important;
-    color: black !important;
+    border: 1px solid var(--border-sidebar-input) !important;
+}
+
+section[data-testid="stSidebar"] .stTextInput div[data-baseweb="input"]>div {
+    background-color: transparent !important;
     border: none !important;
+}
+
+section[data-testid="stSidebar"] .stTextInput input {
+    background-color: transparent !important;
+    color: var(--text-sidebar-input) !important;
+}
+
+section[data-testid="stSidebar"] .stTextInput input::placeholder {
+    color: var(--text-sidebar-placeholder) !important;
+    opacity: 0.8 !important;
 }
 
 /* Custom border color on focus */
 section[data-testid="stSidebar"] .stTextInput div[data-baseweb="input"]:focus-within {
-    border-color: #ffffff !important; /* Change this to your preferred color (e.g., blue) */
+    border-color: var(--accent-blue) !important;
     box-shadow: none !important;
 }
 
 
 /* Slider Controls numerical slider labels */
 section[data-testid="stSidebar"] .stSlider>div {
-    color: white !important;
+    color: var(--text-sidebar) !important;
 }
 
 
@@ -185,9 +312,10 @@ section[data-testid="stSidebar"] .stSlider>div {
 
 /* Settings expandable cards panel wrapper details */
 section[data-testid="stSidebar"] [data-testid="stExpander"] {
-    background-color: rgb(255, 255, 255) !important;
-    border-radius: 12px !important;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02) !important;
+    background-color: var(--bg-sidebar-input) !important;
+    border: 1px solid var(--border-sidebar-input) !important;
+    border-radius: 10px !important;
+    box-shadow: var(--card-shadow) !important;
 }
 
 /* Ensure all text, labels, and slider values inside the white expander are dark */
@@ -195,13 +323,13 @@ section[data-testid="stSidebar"] [data-testid="stExpander"] label[data-testid="s
 section[data-testid="stSidebar"] [data-testid="stExpander"] .stSlider>div,
 section[data-testid="stSidebar"] [data-testid="stExpander"] p,
 section[data-testid="stSidebar"] [data-testid="stExpander"] span {
-    color: #000000 !important;
+    color: var(--text-primary) !important;
 }
 
 
 /* Expander head click container summary element label */
 section[data-testid="stSidebar"] [data-testid="stExpander"] summary {
-    color: #1e293b !important;
+    color: var(--text-primary) !important;
     font-weight: 600 !important;
 }
 
@@ -213,14 +341,14 @@ section[data-testid="stSidebar"] [data-testid="stExpander"] summary::before {
     height: 14px !important;
     margin-right: 8px !important;
     vertical-align: middle !important;
-    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%2364748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>') !important;
+    background-image: var(--svg-gear) !important;
     background-repeat: no-repeat !important;
     background-position: center !important;
     background-size: contain !important;
 }
 
 section[data-testid="stSidebar"] [data-testid="stExpander"] svg {
-    color: #94a3b8 !important;
+    color: var(--text-muted) !important;
 }
 
 
@@ -230,13 +358,13 @@ section[data-testid="stSidebar"] [data-testid="stExpander"] svg {
 
 /* White Card layout box containing the file uploader dropzone */
 section[data-testid="stSidebar"] .stFileUploader {
-    background-color: #ffffff !important;
+    background-color: var(--bg-card) !important;
     border-radius: 20px !important;
     padding: 10px !important;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+    box-shadow: var(--card-shadow) !important;
     margin-top: 5px !important;
     margin-bottom: 10px !important;
-    border: none !important;
+    border: 1px solid var(--border-color) !important;
 }
 
 /* File Uploader drag-and-drop zone card area */
@@ -244,8 +372,8 @@ section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] {
     padding: 12px 8px !important;
     min-height: 80px !important;
     border-radius: 10px !important;
-    border: 1.5px dashed #cbd5e1 !important;
-    background-color: #f8fafc !important;
+    border: 1.5px dashed var(--border-color) !important;
+    background-color: var(--bg-input) !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -256,7 +384,7 @@ section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] {
 }
 
 section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"]:hover {
-    border-color: #3b82f6 !important;
+    border-color: var(--accent-blue) !important;
 }
 
 /* Custom Cloud Upload SVG decoration prefix icon in Dropzone Card */
@@ -266,7 +394,7 @@ section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"]::before 
     width: 24px !important;
     height: 24px !important;
     margin-bottom: 4px !important;
-    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%233b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l-4-4-4 4M12 12v9"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>') !important;
+    background-image: var(--svg-upload) !important;
     background-repeat: no-repeat !important;
     background-position: center !important;
     background-size: contain !important;
@@ -289,7 +417,7 @@ section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzoneInstruction
     display: block !important;
     text-align: center !important;
     font-size: 0.78rem !important;
-    color: #4b5563 !important;
+    color: var(--text-secondary) !important;
     font-weight: 600 !important;
     width: 100% !important;
 }
@@ -298,7 +426,7 @@ section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzoneInstruction
     display: block !important;
     text-align: center !important;
     font-size: 0.75rem !important;
-    color: #94a3b8 !important;
+    color: var(--text-muted) !important;
     font-weight: 500 !important;
     margin-top: 4px !important;
     width: 100% !important;
@@ -332,84 +460,86 @@ section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] button {
 
 /* Uploaded file information row block card container */
 section[data-testid="stSidebar"] [data-testid="stFileUploaderFile"] {
-    background-color: #ffffff !important;
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
     border-radius: 8px !important;
     padding: 3px 4px !important;
     margin-top: 8px !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+    box-shadow: var(--card-shadow) !important;
     display: flex !important;
     align-items: center !important;
     gap: 8px !important;
 }
 
 section[data-testid="stSidebar"] .stFileUploaderFile {
-    background-color: #ffffff !important;
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
     border-radius: 8px !important;
     padding: 3px 4px !important;
     margin-top: 8px !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+    box-shadow: var(--card-shadow) !important;
     display: flex !important;
     align-items: center !important;
     gap: 8px !important;
 }
 
 section[data-testid="stSidebar"] [data-testid="stFileUploaderFile"] span {
-    color: #1e293b !important;
+    color: var(--text-primary) !important;
 }
 
 section[data-testid="stSidebar"] [data-testid="stFileUploaderFile"] div {
-    color: #1e293b !important;
+    color: var(--text-primary) !important;
 }
 
 section[data-testid="stSidebar"] [data-testid="stFileUploaderFile"] [data-testid="stFileUploaderFileName"] {
-    color: #1e293b !important;
+    color: var(--text-primary) !important;
     font-weight: 600 !important;
     font-size: 0.78rem !important;
 }
 
 section[data-testid="stSidebar"] .stFileUploaderFileName {
-    color: #1e293b !important;
+    color: var(--text-primary) !important;
     font-weight: 600 !important;
     font-size: 0.78rem !important;
 }
 
 section[data-testid="stSidebar"] [data-testid="stFileUploaderFile"] small {
-    color: #64748b !important;
+    color: var(--text-secondary) !important;
     font-size: 0.7rem !important;
 }
 
 section[data-testid="stSidebar"] [data-testid="stFileUploaderFile"] [data-testid="stUploadedFileSize"] {
-    color: #64748b !important;
+    color: var(--text-secondary) !important;
     font-size: 0.7rem !important;
 }
 
 section[data-testid="stSidebar"] [data-testid="stFileUploaderFile"] .st-emotion-cache-1uixxxvy {
-    color: #64748b !important;
+    color: var(--text-secondary) !important;
     font-size: 0.7rem !important;
 }
 
 /* File list item remove / delete action button icon details */
 section[data-testid="stSidebar"] [data-testid="stFileUploaderFile"] button {
-    color: #64748b !important;
+    color: var(--text-muted) !important;
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
 }
 
 section[data-testid="stSidebar"] [data-testid="stFileUploaderDeleteBtn"] button {
-    color: #64748b !important;
+    color: var(--text-muted) !important;
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
 }
 
 section[data-testid="stSidebar"] [data-testid="stFileUploaderFile"] button:hover {
-    color: #000000 !important;
+    color: var(--text-primary) !important;
     background: transparent !important;
 }
 
 section[data-testid="stSidebar"] [data-testid="stFileUploaderDeleteBtn"] button:hover {
-    color: #000000 !important;
+    color: var(--text-primary) !important;
     background: transparent !important;
 }
 
@@ -433,8 +563,9 @@ div[data-testid="element-container"]:has(.active-doc-card) {
 
 /* Active document button selection card container */
 div[data-testid="element-container"]:has(.active-doc-card)+div[data-testid="element-container"] button {
-    background-color: white !important;
-    color: #000000 !important;
+    background-color: var(--bg-card) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-color) !important;
     border-radius: 6px !important;
     padding: 0px 24px 0px 24px !important;
     text-align: left !important;
@@ -442,23 +573,35 @@ div[data-testid="element-container"]:has(.active-doc-card)+div[data-testid="elem
     display: inline-flex !important;
     align-items: center !important;
     justify-content: flex-start !important;
-    width: fit-content !important;
+    width: 100% !important;
     max-width: 100% !important;
     position: relative !important;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02) !important;
+    box-shadow: var(--card-shadow) !important;
     transition: all 0.25s ease !important;
     height: fit-content !important;
-    min-height: 22px !important;
+    min-height: 28px !important;
     font-size: 10px !important;
+    overflow: hidden !important;
+    min-width: 0 !important;
+}
+
+div[data-testid="element-container"]:has(.active-doc-card)+div[data-testid="element-container"] button * {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
 }
 
 div[data-testid="element-container"]:has(.active-doc-card)+div[data-testid="element-container"] button p {
     font-size: 12px !important;
+    display: block !important;
+    margin: 0 !important;
 }
 
 div[data-testid="element-container"]:has(.active-doc-card)+div[data-testid="element-container"] button:hover {
-    background-color: #f8fafc !important;
-    color: #2563eb !important;
+    background-color: var(--bg-input) !important;
+    color: var(--accent-blue) !important;
 }
 
 /* Left Icon (File/Doc Sheet Icon) inside the active doc select card */
@@ -470,22 +613,7 @@ div[data-testid="element-container"]:has(.active-doc-card)+div[data-testid="elem
     transform: translateY(-50%) !important;
     width: 12px !important;
     height: 12px !important;
-    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%232563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>') !important;
-    background-repeat: no-repeat !important;
-    background-position: center !important;
-    background-size: contain !important;
-}
-
-/* Right Icon (Option triple dots) inside active doc select card */
-div[data-testid="element-container"]:has(.active-doc-card)+div[data-testid="element-container"] button::after {
-    content: "" !important;
-    position: absolute !important;
-    right: 8px !important;
-    top: 50% !important;
-    transform: translateY(-50%) !important;
-    width: 12px !important;
-    height: 12px !important;
-    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%2364748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>') !important;
+    background-image: var(--svg-doc) !important;
     background-repeat: no-repeat !important;
     background-position: center !important;
     background-size: contain !important;
@@ -498,8 +626,8 @@ div[data-testid="element-container"]:has(.active-doc-card)+div[data-testid="elem
 
 /* Primary process button inside Sidebar (the INGEST button) */
 section[data-testid="stSidebar"] button[kind="primary"] {
-    background-color: white !important;
-    color: black !important;
+    background-color: var(--btn-sidebar-bg) !important;
+    color: var(--btn-sidebar-text) !important;
     border-radius: 9999px !important;
     font-weight: 600 !important;
     border: none !important;
@@ -522,13 +650,18 @@ section[data-testid="stSidebar"] button[kind="primary"] {
 section[data-testid="stSidebar"] button[kind="primary"] p {
     font-size: 0.8rem !important;
     font-weight: 600 !important;
+    color: var(--btn-sidebar-text) !important;
     margin: 0 !important;
 }
 
 section[data-testid="stSidebar"] button[kind="primary"]:hover {
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35) !important;
-    color: rgb(255, 255, 255) !important;
-    background-color: #0095ff !important;
+    color: var(--btn-sidebar-hover-text) !important;
+    background-color: var(--btn-sidebar-hover-bg) !important;
+}
+
+section[data-testid="stSidebar"] button[kind="primary"]:hover p {
+    color: var(--btn-sidebar-hover-text) !important;
 }
 
 
@@ -538,11 +671,11 @@ section[data-testid="stSidebar"] button[kind="primary"]:hover {
 
 /* Sidebar system warning alert container card widget */
 section[data-testid="stSidebar"] [data-testid="stAlert"] {
-    background-color: #ffffff !important;
+    background-color: var(--bg-card) !important;
     border-radius: 12px !important;
-    border: 1px solid rgba(0, 0, 0, 0.05) !important;
+    border: 1px solid var(--border-color) !important;
     padding: 8px 12px !important;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05) !important;
+    box-shadow: var(--card-shadow) !important;
 }
 
 section[data-testid="stSidebar"] [data-testid="stAlert"]>div {
@@ -560,23 +693,23 @@ section[data-testid="stSidebar"] [data-testid="stAlert"] [role="alert"] {
 }
 
 section[data-testid="stSidebar"] [data-testid="stAlert"] p {
-    color: #1e293b !important;
+    color: var(--text-primary) !important;
     font-weight: 500 !important;
 }
 
 section[data-testid="stSidebar"] [data-testid="stAlert"] div {
-    color: #1e293b !important;
+    color: var(--text-primary) !important;
     font-weight: 500 !important;
 }
 
 section[data-testid="stSidebar"] [data-testid="stAlert"] span {
-    color: #1e293b !important;
+    color: var(--text-primary) !important;
     font-weight: 500 !important;
 }
 
 section[data-testid="stSidebar"] [data-testid="stAlert"] svg {
-    fill: #3b82f6 !important;
-    color: #3b82f6 !important;
+    fill: var(--accent-blue) !important;
+    color: var(--accent-blue) !important;
 }
 
 
@@ -588,7 +721,7 @@ section[data-testid="stSidebar"] [data-testid="stAlert"] svg {
 div[data-testid="stRadio"]:has(div[role="radiogroup"][aria-label="Page Navigation"])>label {
     font-size: 1rem !important;
     font-weight: 600 !important;
-    color: #1e293b !important;
+    color: var(--text-primary) !important;
     margin-bottom: 8px !important;
 }
 
@@ -605,10 +738,10 @@ div[role="radiogroup"][aria-label="Page Navigation"] {
     margin: 0 auto !important;
     display: flex !important;
     flex-direction: row !important;
-    background-color: #f1f5f9 !important;
+    background-color: var(--bg-card) !important;
     border-radius: 9999px !important;
     padding: 4px !important;
-    border: 1px solid #e2e8f0 !important;
+    border: 1px solid var(--border-color) !important;
     width: fit-content !important;
     gap: 4px !important;
 }
@@ -635,7 +768,7 @@ div[role="radiogroup"][aria-label="Page Navigation"] label>div:first-child {
 
 /* Unchecked tab text label style */
 div[role="radiogroup"][aria-label="Page Navigation"] label div[data-testid="stMarkdownContainer"] p {
-    color: #64748b !important;
+    color: var(--text-secondary) !important;
     font-weight: 500 !important;
     font-size: 0.95rem !important;
     margin: 0 !important;
@@ -644,12 +777,13 @@ div[role="radiogroup"][aria-label="Page Navigation"] label div[data-testid="stMa
 
 /* Hover style on Unchecked Navigation Tabs */
 div[role="radiogroup"][aria-label="Page Navigation"] label:not(:has(input:checked)):hover {
-    background-color: #e2e8f0 !important;
+    background-color: var(--bg-input) !important;
 }
 
 /* Checked Active Tab Pill Background styling */
+/* Checked Active Tab Pill Background styling */
 div[role="radiogroup"][aria-label="Page Navigation"] label:has(input:checked) {
-    background-color: #2563eb !important;
+    background-color: var(--accent-blue) !important;
     box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3) !important;
 }
 
@@ -668,7 +802,7 @@ div[role="radiogroup"][aria-label="Page Navigation"] label:has(input:checked) di
 div[data-testid="stRadio"]:has(div[role="radiogroup"][aria-label="Query Mode"])>label {
     font-size: 1rem !important;
     font-weight: 600 !important;
-    color: #1e293b !important;
+    color: var(--text-primary) !important;
     margin-bottom: 8px !important;
 }
 
@@ -676,10 +810,10 @@ div[data-testid="stRadio"]:has(div[role="radiogroup"][aria-label="Query Mode"])>
 div[role="radiogroup"][aria-label="Query Mode"] {
     display: flex !important;
     flex-direction: row !important;
-    background-color: #f1f5f9 !important;
+    background-color: var(--bg-card) !important;
     border-radius: 9999px !important;
     padding: 4px !important;
-    border: 1px solid #e2e8f0 !important;
+    border: 1px solid var(--border-color) !important;
     width: fit-content !important;
     gap: 4px !important;
 }
@@ -706,7 +840,7 @@ div[role="radiogroup"][aria-label="Query Mode"] label>div:first-child {
 
 /* Unchecked option label text color */
 div[role="radiogroup"][aria-label="Query Mode"] label div[data-testid="stMarkdownContainer"] p {
-    color: #64748b !important;
+    color: var(--text-secondary) !important;
     font-weight: 500 !important;
     font-size: 0.9rem !important;
     margin: 0 !important;
@@ -715,12 +849,12 @@ div[role="radiogroup"][aria-label="Query Mode"] label div[data-testid="stMarkdow
 
 /* Hover style on Unchecked Query Mode toggles option */
 div[role="radiogroup"][aria-label="Query Mode"] label:not(:has(input:checked)):hover {
-    background-color: #e2e8f0 !important;
+    background-color: var(--bg-input) !important;
 }
 
 /* Checked Active Mode Toggle Pill background */
 div[role="radiogroup"][aria-label="Query Mode"] label:has(input:checked) {
-    background-color: #2563eb !important;
+    background-color: var(--accent-blue) !important;
     box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3) !important;
 }
 
@@ -737,23 +871,23 @@ div[role="radiogroup"][aria-label="Query Mode"] label:has(input:checked) div[dat
 
 /* Chat message response details text bubble */
 .chunk-box {
-    background: #f0fdf4;
-    border-left: 3px solid #11998e;
+    background: var(--chunk-box-bg) !important;
+    border-left: 3px solid var(--chunk-box-border) !important;
     padding: 0.75rem 1rem;
     border-radius: 0 8px 8px 0;
     font-size: 0.85rem;
-    color: #444;
+    color: var(--text-secondary) !important;
     margin-bottom: 0.5rem;
 }
 
 /* Chat community summary detail text bubble card */
 .summary-box {
-    background: #f0f4ff;
-    border-left: 3px solid #6366f1;
+    background: var(--summary-box-bg) !important;
+    border-left: 3px solid var(--summary-box-border) !important;
     padding: 0.75rem 1rem;
     border-radius: 0 8px 8px 0;
     font-size: 0.85rem;
-    color: #000000;
+    color: var(--text-primary) !important;
     margin-bottom: 0.5rem;
 }
 
@@ -832,14 +966,15 @@ div[role="radiogroup"][aria-label="Query Mode"] label:has(input:checked) div[dat
 
 /* Overview stat metrics box card container */
 .stat-box {
-    background: white !important;
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
     border-radius: 12px !important;
     padding: 8px !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
-    margin-bottom: 15px !important;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02) !important;
+    margin-bottom: -5px !important;
+    box-shadow: var(--card-shadow) !important;
     text-align: left !important;
     width: 100% !important;
     height: fit-content !important;
@@ -862,12 +997,12 @@ div[role="radiogroup"][aria-label="Query Mode"] label:has(input:checked) div[dat
 .stat-number {
     font-size: 1.5rem !important;
     font-weight: 700 !important;
-    color: #1e3a8a !important;
+    color: var(--accent-blue) !important;
 }
 
 .stat-label {
     font-size: 0.76rem !important;
-    color: #000000 !important;
+    color: var(--text-secondary) !important;
     font-weight: 600;
 }
 
@@ -879,9 +1014,9 @@ div[role="radiogroup"][aria-label="Query Mode"] label:has(input:checked) div[dat
 /* Clear Chat action pill button container styling rules - Separated selectors */
 .btn-clear-chat button,
 div[data-testid="element-container"]:has(.btn-clear-chat)+div[data-testid="element-container"] button {
-    background-color: white !important;
-    color: #000000 !important;
-    border: 1px solid #cbd5e1 !important;
+    background-color: var(--bg-card) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-color) !important;
     border-radius: 9999px !important;
     font-weight: 600 !important;
     padding: 8px 12px !important;
@@ -891,21 +1026,21 @@ div[data-testid="element-container"]:has(.btn-clear-chat)+div[data-testid="eleme
     justify-content: center !important;
     gap: 8px !important;
     width: 100% !important;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02) !important;
+    box-shadow: var(--card-shadow) !important;
     transition: all 0.2s ease !important;
 }
 
 .btn-clear-chat button p,
 div[data-testid="element-container"]:has(.btn-clear-chat)+div[data-testid="element-container"] button p {
-    color: #000000 !important;
+    color: var(--text-primary) !important;
     font-weight: 600 !important;
     margin: 0 !important;
 }
 
 .btn-clear-chat button:hover,
 div[data-testid="element-container"]:has(.btn-clear-chat)+div[data-testid="element-container"] button:hover {
-    background-color: #0095ff !important;
-    color: #fdfdfd !important;
+    background-color: var(--accent-blue) !important;
+    color: #ffffff !important;
 }
 
 .btn-clear-chat button:hover p,
@@ -921,9 +1056,9 @@ div[data-testid="element-container"]:has(.btn-clear-chat)+div[data-testid="eleme
 /* Reset Warning action pill button styling overrides - Separated selectors */
 .btn-reset button,
 div[data-testid="element-container"]:has(.btn-reset)+div[data-testid="element-container"] button {
-    background-color: #fff5f5 !important;
-    color: #000000 !important;
-    border: 1px solid #fed7d7 !important;
+    background-color: var(--status-error-bg) !important;
+    color: var(--status-error-text) !important;
+    border: 1px solid var(--border-color) !important;
     border-radius: 9999px !important;
     font-weight: 600 !important;
     padding: 8px 12px !important;
@@ -938,14 +1073,14 @@ div[data-testid="element-container"]:has(.btn-reset)+div[data-testid="element-co
 
 .btn-reset button p,
 div[data-testid="element-container"]:has(.btn-reset)+div[data-testid="element-container"] button p {
-    color: #000000 !important;
+    color: var(--status-error-text) !important;
     font-weight: 600 !important;
     margin: 0 !important;
 }
 
 .btn-reset button:hover,
 div[data-testid="element-container"]:has(.btn-reset)+div[data-testid="element-container"] button:hover {
-    background-color: #0095ff !important;
+    background-color: var(--accent-blue) !important;
     color: #ffffff !important;
 }
 
@@ -961,47 +1096,55 @@ div[data-testid="element-container"]:has(.btn-reset)+div[data-testid="element-co
 
 /* Native arrow expand/collapse sidebar action button toggle indicators override - Separated selectors */
 [data-testid="stSidebarCollapseButton"] button {
-    background-color: white !important;
-    border: 1px solid #cbd5e1 !important;
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
     border-radius: 50% !important;
     width: 32px !important;
     height: 32px !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1) !important;
+    box-shadow: var(--card-shadow) !important;
     opacity: 1 !important;
     visibility: visible !important;
     transition: background-color 0.2s ease, opacity 0.2s ease !important;
+}
+
+[data-testid="stSidebarCollapseButton"] button svg {
+    color: var(--text-primary) !important;
 }
 
 [data-testid="collapsedControl"] button {
-    background-color: white !important;
-    border: 1px solid #cbd5e1 !important;
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
     border-radius: 50% !important;
     width: 32px !important;
     height: 32px !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1) !important;
+    box-shadow: var(--card-shadow) !important;
     opacity: 1 !important;
     visibility: visible !important;
     transition: background-color 0.2s ease, opacity 0.2s ease !important;
 }
 
+[data-testid="collapsedControl"] button svg {
+    color: var(--text-primary) !important;
+}
+
 [data-testid="stSidebarCollapseButton"] button:hover {
-    background-color: #f1f5f9 !important;
+    background-color: var(--bg-input) !important;
 }
 
 [data-testid="collapsedControl"] button:hover {
-    background-color: #f1f5f9 !important;
+    background-color: var(--bg-input) !important;
 }
 
 /* Sidebar toggle visibility icon SVG adjustment inside text fields input boxes */
 section[data-testid="stSidebar"] .stTextInput button svg {
-    fill: #1e293b !important;
-    color: #1e293b !important;
+    fill: var(--text-sidebar-input) !important;
+    color: var(--text-sidebar-input) !important;
 }
 
 
@@ -1013,6 +1156,12 @@ section[data-testid="stSidebar"] .stTextInput button svg {
 div[data-testid="stChatInput"] {
     bottom: 35px !important;
     background-color: transparent !important;
+}
+
+/* Dynamic styling for the chat input bubble wrapper */
+div[data-testid="stChatInput"]>div {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
 }
 
 /* Custom search icon before stChatInput textarea input boxes wrapper layout decoration */
@@ -1036,14 +1185,14 @@ div[data-testid="stChatInput"]::before {
 div[data-testid="stChatInput"] textarea {
     background-color: transparent !important;
     border: none !important;
-    color: #1e293b !important;
+    color: var(--text-primary) !important;
     padding-top: 12px !important;
     padding-bottom: 12px !important;
 }
 
 /* Send message round toggle action button next to text input box */
 div[data-testid="stChatInput"] button {
-    background-color: #2563eb !important;
+    background-color: var(--accent-blue) !important;
     color: white !important;
     border-radius: 50% !important;
     width: 36px !important;
@@ -1078,7 +1227,7 @@ div[data-testid="stChatInput"]::after {
     display: block !important;
     text-align: center !important;
     font-size: 0.72rem !important;
-    color: #94a3b8 !important;
+    color: var(--text-muted) !important;
     position: absolute !important;
     top: 100% !important;
     left: 0 !important;
@@ -1091,7 +1240,7 @@ div[data-testid="stChatInput"]::after {
 .chat-footer-note {
     text-align: center !important;
     font-size: 0.75rem !important;
-    color: #94a3b8 !important;
+    color: var(--text-muted) !important;
     width: 100% !important;
     position: fixed !important;
     bottom: 12px !important;
@@ -1138,12 +1287,12 @@ div[data-testid="stChatInput"]::after {
     margin: 60px auto 40px auto !important;
     padding: 15px 15px !important;
     max-width: 600px !important;
-    background: rgba(255, 255, 255, 0.7) !important;
+    background: var(--bg-card) !important;
     backdrop-filter: blur(12px) !important;
     -webkit-backdrop-filter: blur(12px) !important;
-    border: 1px solid rgba(226, 232, 240, 0.8) !important;
+    border: 1px solid var(--border-color) !important;
     border-radius: 24px !important;
-    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.01) !important;
+    box-shadow: var(--card-shadow) !important;
     transition: all 0.3s ease !important;
 }
 
@@ -1154,27 +1303,27 @@ div[data-testid="stChatInput"]::after {
     width: 50px !important;
     height: 50px !important;
     border-radius: 18px !important;
-    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%) !important;
-    border: 1px solid rgba(37, 99, 235, 0.15) !important;
+    background: var(--bg-input) !important;
+    border: 1px solid var(--border-color) !important;
     margin-bottom: 5px !important;
-    box-shadow: 0 8px 16px -4px rgba(37, 99, 235, 0.08) !important;
+    box-shadow: var(--card-shadow) !important;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
 .empty-state-icon:hover {
     transform: translateY(-4px) scale(1.05) !important;
-    box-shadow: 0 12px 20px -4px rgba(37, 99, 235, 0.16) !important;
-    border-color: rgba(37, 99, 235, 0.3) !important;
+    box-shadow: var(--card-shadow) !important;
+    border-color: var(--accent-blue) !important;
 }
 
 .empty-state-icon svg {
-    stroke: #2563eb !important;
+    stroke: var(--accent-blue) !important;
 }
 
 .empty-state-heading {
     font-size: 1.5rem !important;
     font-weight: 700 !important;
-    color: #0f172a !important;
+    color: var(--text-primary) !important;
     margin: 0 0 10px 0 !important;
     letter-spacing: -0.02em !important;
     line-height: 1.3 !important;
@@ -1182,7 +1331,7 @@ div[data-testid="stChatInput"]::after {
 
 .empty-state-subtext {
     font-size: 0.92rem !important;
-    color: #475569 !important;
+    color: var(--text-secondary) !important;
     margin: 0 !important;
     max-width: 480px !important;
     line-height: 1 !important;
@@ -1196,10 +1345,10 @@ div[data-testid="stChatInput"]::after {
 .top-entities-container {
     max-height: 390px !important;
     overflow-y: auto !important;
-    border: 1px solid #e2e8f0 !important;
-    border-radius: 1px !important;
-    background-color: rgb(255, 255, 255) !important;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.02) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 12px !important;
+    background-color: var(--bg-card) !important;
+    box-shadow: var(--card-shadow) !important;
 }
 
 .top-entities-table {
@@ -1212,8 +1361,8 @@ div[data-testid="stChatInput"]::after {
 .top-entities-thead {
     position: sticky !important;
     top: 0 !important;
-    background-color: #ffffff !important;
-    border-bottom: 2px solid #e2e8f0 !important;
+    background-color: var(--bg-card) !important;
+    border-bottom: 2px solid var(--border-color) !important;
     z-index: 100 !important;
 }
 
@@ -1221,24 +1370,24 @@ div[data-testid="stChatInput"]::after {
     padding: 10px 12px !important;
     text-align: left !important;
     font-weight: 600 !important;
-    color: #475569 !important;
+    color: var(--text-secondary) !important;
 }
 
 .top-entities-th-right {
     padding: 10px 12px !important;
     text-align: right !important;
     font-weight: 600 !important;
-    color: #475569 !important;
+    color: var(--text-secondary) !important;
 }
 
 .top-entities-tr {
-    border-bottom: 1px solid #f1f5f9 !important;
+    border-bottom: 1px solid var(--border-color) !important;
 }
 
 .top-entities-td-name {
     padding: 8px 12px !important;
     font-weight: 500 !important;
-    color: #1e293b !important;
+    color: var(--text-primary) !important;
     white-space: nowrap !important;
     overflow: hidden !important;
     text-overflow: ellipsis !important;
@@ -1249,7 +1398,7 @@ div[data-testid="stChatInput"]::after {
     padding: 8px 12px !important;
     text-align: right !important;
     font-weight: 600 !important;
-    color: #2563eb !important;
+    color: var(--accent-blue) !important;
 }
 
 
@@ -1264,49 +1413,50 @@ div[data-testid="stChatInput"]::after {
     display: flex !important;
     align-items: center !important;
     gap: 10px !important;
+    border: 1px solid var(--border-color) !important;
 }
 
 .status-ready {
-    background-color: #f0fdf4 !important;
-    border: 1px solid #bbf7d0 !important;
+    background-color: var(--status-ready-bg) !important;
+    border: 1px solid var(--status-ready-text) !important;
 }
 
 .status-ready-text {
     font-weight: 600 !important;
-    color: #166534 !important;
+    color: var(--status-ready-text) !important;
     font-size: 0.9rem !important;
 }
 
 .status-generating {
-    background-color: #fef8e6 !important;
-    border: 1px solid #fef3c7 !important;
+    background-color: var(--status-generating-bg) !important;
+    border: 1px solid var(--status-generating-text) !important;
 }
 
 .status-generating-text {
     font-weight: 600 !important;
-    color: #854d0e !important;
+    color: var(--status-generating-text) !important;
     font-size: 0.9rem !important;
 }
 
 .status-error {
-    background-color: #fff5f5 !important;
-    border: 1px solid #fee2e2 !important;
+    background-color: var(--status-error-bg) !important;
+    border: 1px solid var(--status-error-text) !important;
 }
 
 .status-error-text {
     font-weight: 600 !important;
-    color: #991b1b !important;
+    color: var(--status-error-text) !important;
     font-size: 0.9rem !important;
 }
 
 .status-pending {
-    background-color: #f1f5f9 !important;
-    border: 1px solid #e2e8f0 !important;
+    background-color: var(--bg-input) !important;
+    border: 1px solid var(--border-color) !important;
 }
 
 .status-pending-text {
     font-weight: 600 !important;
-    color: #334155 !important;
+    color: var(--text-secondary) !important;
     font-size: 0.9rem !important;
 }
 
@@ -1341,19 +1491,19 @@ div[data-testid="stChatInput"]::after {
 
 .edge-tooltip {
     font-size: 10px !important;
-    color: #2563eb !important;
-    background: #ffffff !important;
-    border: 1px solid #cbd5e1 !important;
+    color: var(--accent-blue) !important;
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
     padding: 2px 6px !important;
     border-radius: 4px !important;
     font-weight: 600 !important;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05) !important;
+    box-shadow: var(--card-shadow) !important;
     display: inline-block !important;
     white-space: nowrap !important;
 }
 
 .source-score {
-    color: #aaa !important;
+    color: var(--text-muted) !important;
     font-size: 0.75rem !important;
 }
 
@@ -1367,4 +1517,87 @@ div[data-testid="stChatInput"]::after {
 /* Stats box inline SVG */
 .stat-box-svg {
     vertical-align: middle !important;
+}
+
+/* Theme Toggle Button Styling (Main UI - Top Right Corner) */
+.main-theme-toggle-anchor {
+    display: none !important;
+}
+
+div[data-testid="element-container"]:has(.main-theme-toggle-anchor)+div[data-testid="element-container"] {
+    position: fixed !important;
+    top: 20px !important;
+    right: -1207px !important;
+    left: auto !important;
+    z-index: 999999 !important;
+    width: auto !important;
+}
+
+div[data-testid="element-container"]:has(.main-theme-toggle-anchor)+div[data-testid="element-container"] button {
+    background-color: var(--bg-card) !important;
+    color: var(--text-primary) !important;
+    border: 2px solid var(--border-color) !important;
+    border-radius: 50% !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    max-width: 40px !important;
+    min-height: 40px !important;
+    max-height: 40px !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: var(--card-shadow) !important;
+    font-size: 1.15rem !important;
+    cursor: pointer !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    outline: none !important;
+}
+
+div[data-testid="element-container"]:has(.main-theme-toggle-anchor)+div[data-testid="element-container"] button p {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 1.15rem !important;
+    line-height: 1 !important;
+}
+
+div[data-testid="element-container"]:has(.main-theme-toggle-anchor)+div[data-testid="element-container"] button:hover {
+    background-color: var(--bg-input) !important;
+    border-color: var(--accent-blue) !important;
+    transform: scale(1.05) !important;
+}
+
+div[data-testid="element-container"]:has(.main-theme-toggle-anchor)+div[data-testid="element-container"] button:focus-visible {
+    box-shadow: 0 0 0 2px var(--accent-blue) !important;
+}
+
+
+/* ==========================================
+   Bottom Chat Input Panel Overrides
+   ========================================== */
+
+/* Overrides the background of the bottom container in both modes */
+div[data-testid="stBottom"],
+div[data-testid="stBottom"]>div {
+    background-color: var(--bg-bottom-bar) !important;
+    background-image: none !important;
+    border: none !important;
+}
+
+
+/* ==========================================
+   Chat Message Text Color Overrides
+   ========================================== */
+
+/* Ensures chat message response text uses the primary theme color (white in dark mode, dark slate in light mode) */
+div[data-testid="stChatMessageContent"],
+div[data-testid="stChatMessageContent"] p,
+div[data-testid="stChatMessageContent"] li,
+div[data-testid="stChatMessageContent"] span,
+div[data-testid="stChatMessageContent"] h1,
+div[data-testid="stChatMessageContent"] h2,
+div[data-testid="stChatMessageContent"] h3,
+div[data-testid="stChatMessageContent"] h4 {
+    color: var(--text-primary) !important;
 }

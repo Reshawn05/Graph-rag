@@ -197,6 +197,14 @@ st.set_page_config(
 
 st.markdown(f"<style>{load_css('main.css')}</style>", unsafe_allow_html=True)
 
+# Theme Tagger: Sets data-theme attribute on the parent document element
+import streamlit.components.v1 as _components
+_components.html(f"""
+<script>
+    window.parent.document.documentElement.setAttribute('data-theme', '{st.session_state.get("theme", "dark")}');
+</script>
+""", height=0)
+
 # reload comment 13
 
 # ─── Session State ────────────────────────────────────────────────────────────
@@ -213,6 +221,7 @@ def init_state():
         "provider":       "Gemini",
         "summary_thread": None,
         "suggestion_hash": None,
+        "theme":          "dark",
     }
     for k, v in defaults.items():
         if k not in st.session_state:
@@ -868,6 +877,7 @@ with st.sidebar:
     </div>
     """, unsafe_allow_html=True)
 
+
     st.markdown('<div class="sidebar-section-title">Configuration</div>', unsafe_allow_html=True)
 
     st.selectbox(
@@ -1067,6 +1077,14 @@ with st.sidebar:
 
 
 # ─── Main UI ──────────────────────────────────────────────────────────────────
+
+# Theme Toggle Button (styled via main.css to float in top-right corner)
+st.markdown('<div class="main-theme-toggle-anchor"></div>', unsafe_allow_html=True)
+theme = st.session_state.get("theme", "dark")
+toggle_icon = "☀️" if theme == "dark" else "🌙"
+if st.button(toggle_icon, key="main_theme_toggle"):
+    st.session_state.theme = "light" if theme == "dark" else "dark"
+    st.rerun()
 
 st.markdown('<div class="main-header" align=center><svg xmlns="http://www.w3.org/2000/svg" width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles sparkles-icon"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275Z"/><path d="m5 3 1 2.5L8.5 6 6 7 5 9.5 4 7 1.5 6 4 5.5Z"/><path d="m19 17 1 2.5 2.5.5-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1Z"/></svg>Research Assistant</div>', unsafe_allow_html=True)
 
